@@ -1,24 +1,18 @@
-\begin{tikzpicture}[tuple diagram, x=1.55cm, y=.86cm,
-    change/.style={draw=link, densely dashed, line width=1pt,
-      -{Stealth[length=2mm]}, shorten <=3pt, shorten >=3pt}]
-  \drawtuplegrid{3}
-  \foreach \i in {1,2,3}
-    \foreach \j in {1,2,3}
-      \node[tuple] at (\i,\j) {};
-  \foreach \i/\j in {1/1,2/1,3/1,1/2,2/2}
-    \node[inside tuple] at (\i,\j) {};
-  \draw[change] (1,1) to[bend left=18] (3,1);
-  \draw[change] (3,1) to[bend left=26] (3,3);
-
-  \foreach \i in {1,2}
-    \node[below=3pt] at (\i,1) {$(\i,1)$};
-  \node[below=3pt] at (3,1) {$z_1=(3,1)$};
-  \foreach \j in {2,3}
-    \node[right=3pt] at (3,\j) {$(3,\j)$};
-  \node[above=3pt] at (3,3) {Column $Q$};
-
-  \draw (1,.29) -- (1,.17) -- (3,.17) -- (3,.29);
-  \node[below] at (2,.17) {$3$ choices for $x$};
-  \draw (3.82,2) -- (3.90,2) -- (3.90,3) -- (3.82,3);
-  \node[right] at (3.90,2.5) {$2$ choices for $y$};
+\begin{tikzpicture}[tuple diagram]
+  \newcommand{\tupleprefix}[1]{#1_1,\ldots,#1_{i-1}}
+  \newcommand{\tuplesuffix}[1]{#1_{i+1},\ldots,#1_d}
+  \matrix (chain) [matrix of math nodes,
+      nodes={anchor=base, inner sep=0pt}, column sep=1pt, row sep=2pt,
+      column 1/.style={nodes={anchor=base east}},
+      column 7/.style={nodes={anchor=base west}},
+      column 8/.style={nodes={anchor=base west}}] {
+    z_0=x   & =\bigl( & \overbrace{\tupleprefix{x}}^{\nu^{i-1}\text{ choices}}, & x_i, & \tuplesuffix{x} & \bigr) \\
+    \vdots  \\
+    z_{i-1} & =\bigl( & \tupleprefix{y}, & \bm{x_i}, & \tuplesuffix{x} & \bigr) & {}\in S    & \quad t_Q\text{ choices in }Q \\[9pt]
+    z_i     & =\bigl( & \tupleprefix{y}, & \bm{y_i}, & \tuplesuffix{x} & \bigr) & {}\notin S & \quad \nu-t_Q\text{ choices in }Q \\
+    \vdots  \\
+    z_d=y   & =\bigl( & \tupleprefix{y}, & y_i, & \underbrace{\tuplesuffix{y}}_{\nu^{d-i}\text{ choices}} & \bigr) \\
+  };
+  \draw[-{Stealth[length=1.5mm]}, shorten <=1pt, shorten >=1pt]
+    (chain-3-4.south) -- (chain-4-4.north);
 \end{tikzpicture}

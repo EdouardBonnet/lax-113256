@@ -1,17 +1,10 @@
 \tikzset{
   tuple diagram/.style={font=\small, every node/.append style={text=black}},
   grid edge/.style={draw=black!48, line width=.45pt},
-  tuple/.style={circle, draw=black, fill=white, inner sep=0pt, minimum size=5pt},
-  inside tuple/.style={tuple, fill=black},
   tree edge/.style={draw=black!58, line width=.5pt},
   marked branch/.style={draw=black, line width=1.4pt, line join=round},
   tree number/.style={circle, draw=black, fill=white, inner sep=0pt, minimum size=15pt},
   figure heading/.style={font=\small\bfseries, inner sep=2pt},
-}
-
-\newcommand{\drawtuplegrid}[1]{%
-  \foreach \i in {1,...,#1}
-    \draw[grid edge] (1,\i) -- (#1,\i) (\i,1) -- (\i,#1);
 }
 
 % Arguments: name, width, vertical distance between levels.
@@ -34,4 +27,10 @@
   \draw[marked branch] (#1-0-0) -- (#1-1-#2) -- (#1-2-#3) -- (#1-3-#4);
   \foreach \level/\index in {0/0,1/#2,2/#3,3/#4}
     \fill (#1-\level-\index) circle[radius=2pt];
+}
+
+\newcommand{\foldedsubtree}[1]{%
+  \begin{scope}[shift={(#1)}]
+    \path[tree edge,fill=black!8] (0,0) -- (-.23,-.28) -- (.23,-.28) -- cycle;
+  \end{scope}%
 }

@@ -1,33 +1,62 @@
 \begin{tikzpicture}[tuple diagram,
-    crossing/.style={draw=link, line width=1.15pt},
-    graph arc/.style={draw=black!63, line width=.65pt}]
-  \node[figure heading] at (0,.65) {Leaf order and prefix cut};
-  \drawthreeleveltree{order}{8}{.74}
-  \marktreebranch{order}{1}{2}{5}
+    vertex/.style={tree number,minimum size=13pt},
+    crossing/.style={draw=black,line width=1.1pt},
+    example edge/.style={draw=link,line width=1.5pt},
+    trace/.style={draw=link,densely dashed,line width=.8pt,
+      -{Stealth[length=1.5mm]},shorten >=2.5pt}]
+  \begin{scope}[x=.77cm,y=.75cm]
+    \node[figure heading] at (3.8,.75) {Split tree};
+    \foreach \id/\xx/\yy in {r/3.0/0,left/.8/-1,v/4.7/-1,1/0/-2,
+        pairA/1.6/-2,pairB/3.1/-2,u/6.2/-2,w/5.25/-3,t/7.15/-3,
+        6/4.75/-4,7/5.75/-4,8/6.65/-4,9/7.65/-4}
+      \coordinate (split-\id) at (\xx,\yy);
+    \foreach \parent/\child in {r/left,r/v,left/1,left/pairA,v/pairB,v/u,
+        u/w,u/t,w/6,w/7,t/8,t/9}
+      \draw[tree edge] (split-\parent) -- (split-\child);
+    \foreach \id/\members in {pairA/{2,3},pairB/{4,5}} {
+      \foldedsubtree{split-\id}
+      \node[below=6pt] at (split-\id) {$\{\members\}$};
+    }
+    \draw[marked branch] (split-r) -- (split-v) -- (split-u) -- (split-w) -- (split-7);
+    \foreach \id in {r,v,u,w,t,left}
+      \fill (split-\id) circle[radius=1.5pt];
+    \foreach \id/\side in {r/left,v/right,u/right,w/left}
+      \node[above \side,inner sep=2pt] at (split-\id) {$\bm{\id}$};
 
-  \foreach \level/\index/\side/\first/\last in {0/0/right/2/8,1/1/right/5/7,2/2/left/5/6}
-    \node[above \side,inner sep=2pt] at (order-\level-\index) {$\first$--$\last$};
-
-  \begin{scope}[shift={(order-3-0)}]
-    \draw[densely dashed] (4.5,.12) -- (4.5,-1.40);
-    \newcommand{\leafarc}[4]{%
-      \draw[#1] (#2,0) .. controls (#2,-#4) and (#3,-#4) .. (#3,0);}
-    \foreach \first/\last/\depth in {0/1/.33,0/2/.63,2/3/.33,6/7/.33}
-      \leafarc{graph arc}{\first}{\last}{\depth}
-    \foreach \first/\last/\depth in {1/7/1.75,4/6/.95,4/5/.47}
-      \leafarc{crossing}{\first}{\last}{\depth}
-    \foreach \i in {1,...,8}
-      \node[tree number,minimum size=12pt] at ({\i-1},0) {$\i$};
+    \draw[densely dashed] (5.25,-3.68) -- (5.25,-4.94);
+    \draw[example edge] (split-6) .. controls +(0,-1.03) and +(0,-1.03)
+      .. node[midway,below] {$\bm{e\in E_u}$} (split-8);
+    \foreach \leaf/\parent/\offset in {6/w/-3pt,8/t/3pt}
+      \draw[trace] ([xshift=\offset]split-\leaf) -- ([xshift=\offset]split-\parent)
+        -- ([xshift=\offset]split-u);
+    \foreach \i in {1,6,7,8,9}
+      \node[vertex] at (split-\i) {$\i$};
+    \node[above right=6pt,inner sep=0pt] at (split-7) {$\bm{x}$};
   \end{scope}
 
-  \begin{scope}[xshift=7.15cm]
-    \node[figure heading] at (0,.65) {Elimination tree};
-    \foreach \i/\xx/\yy in {2/0/0,3/-1/-.80,7/1/-.80,1/-1.55/-1.60,
-        4/-.45/-1.60,5/.55/-1.60,8/1.55/-1.60,6/.55/-2.40}
+  \node[figure heading] at (8.18,.56) {Prefix cut};
+  \begin{scope}[shift={(7.0,-2.46)},x=1.18cm,y=1.09cm]
+    \foreach \i/\xx/\yy in {1/0/0,2/0/1,3/0/2,4/1/0,5/2/0,
+        6/1/1,7/1/2,8/2/1,9/2/2}
+      \coordinate (grid-\i) at (\xx,\yy);
+    \foreach \i in {0,1,2}
+      \draw[grid edge] (\i,0) -- (\i,2) (0,\i) -- (2,\i);
+    \draw[densely dashed] (.5,2.38) -- (.5,1.5) -- (1.5,1.5) -- (1.5,.5) -- (2.38,.5);
+    \foreach \first/\last/\splitnode/\side/\pos/\style in {3/7/r/above/.28/crossing,
+        5/8/v/right/.72/crossing,6/7/w/left/.30/crossing,6/8/u/below/.28/example edge}
+      \draw[\style] (grid-\first) -- node[pos=\pos,\side,inner sep=4pt,font=\footnotesize] {$\bm{E_{\splitnode}}$} (grid-\last);
+    \foreach \i in {1,...,9}
+      \node[vertex] at (grid-\i) {$\i$};
+  \end{scope}
+
+  \begin{scope}[xshift=12cm]
+    \node[figure heading] at (0,.56) {Elimination tree};
+    \foreach \i/\xx/\yy in {4/0/0,6/0/-.56,7/0/-1.12,2/-.81/-1.82,8/.81/-1.82,
+        1/-1.24/-2.52,3/-.38/-2.52,5/.38/-2.52,9/1.24/-2.52}
       \coordinate (elim-\i) at (\xx,\yy);
-    \foreach \parent/\child in {2/3,2/7,3/1,3/4,7/5,7/8,5/6}
+    \foreach \parent/\child in {4/6,6/7,7/2,7/8,2/1,2/3,8/5,8/9}
       \draw[tree edge] (elim-\parent) -- (elim-\child);
-    \foreach \i in {1,...,8}
-      \node[tree number,minimum size=13pt] at (elim-\i) {$\i$};
+    \foreach \i in {1,...,9}
+      \node[vertex] at (elim-\i) {$\i$};
   \end{scope}
 \end{tikzpicture}

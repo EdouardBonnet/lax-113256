@@ -8,11 +8,13 @@
   \DeclareFontShape{T1}{lmr}{bx}{sc}{<->ssub*cmr/bx/sc}{}}
 \usepackage[margin=28mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{bm}
+\usepackage{float}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{xcolor}
 \definecolor{link}{RGB}{29,67,103}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta}
+\usetikzlibrary{arrows.meta,matrix}
 \input{figures/tuple-grid}
 \usepackage[colorlinks=true,allcolors=link,pdfusetitle,pdfauthor={Édouard Bonnet}]{hyperref}
 \usepackage[capitalise,noabbrev,nameinlink]{cleveref}
@@ -22,6 +24,10 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}{Claim}[theorem]
+\newenvironment{claimproof}
+  {\renewcommand{\qedsymbol}{\ensuremath{\lozenge}}\begin{proof}[Proof of the claim]}
+  {\end{proof}}
 \DeclareMathOperator{\tw}{tw}
 \DeclareMathOperator{\pw}{pw}
 \DeclareMathOperator{\td}{td}
@@ -207,14 +213,14 @@ The \emph{linear} versions of rank-width, boolean-width, mim-width, and sim-widt
 \emph{Clique-width} is the fewest labels needed to build~$G$ by creating labeled vertices, taking disjoint unions, adding every edge between two distinct label classes, and relabeling a~class.
 For \emph{linear clique-width}, each disjoint union adds a~single vertex to the graph built so far.
 
-\section{The \textsc{Sparsest Cut} instances}\label{sec:cut-instances}
+\section{The \textsc{Uniform Sparsest Cut} instances}\label{sec:cut-instances}
 
 The balanced cut and the lower bound on cut values below come from the reduction to \textsc{Uniform Sparsest Cut}~\cite[Sections~8.2--8.4]{openai}.
 We reweight the graph to bound its total edge weight in terms of~$h$ alone, as needed for the Cartesian power in~\cref{lem:power}.
 
 % lax begin Lax641446.ReweightedInstances
 \begin{lemma}\label{lem:base}
-For each fixed integer~$h\geqslant1$, a~polynomial-time reduction maps each $3$-CNF formula to a~graph~$J$ on~$\nu\geqslant2$ vertices with unit demands and nonnegative rational edge weights.
+For each fixed integer~$h\geqslant1$, a~polynomial-time reduction maps each $3$-CNF formula to an instance of \textsc{Uniform Sparsest Cut} on a~graph~$J$ with~$\nu\geqslant2$ vertices, unit demands, and nonnegative rational edge weights.
 The total edge weight is bounded by a~constant~$W$ depending only on~$h$.
 \begin{itemize}
   \item If the formula is satisfiable, $J$ has a~cut of weight at~most~$1$ with at~least~$\eta\nu$ vertices on each side, where~$\eta:=1/40000$.
@@ -225,7 +231,8 @@ The total edge weight is bounded by a~constant~$W$ depending only on~$h$.
 
 \begin{proof}
 We use the reduction from $3$-CNF satisfiability to \textsc{Uniform Sparsest Cut} in~\cite[Theorem~1.1]{openai} and follow the notation of its proof.
-Choosing the approximation factor~$22h$ in Section~8 of that proof gives~$\kappa>22h$ depending only on~$h$.
+Take the approximation factor~$C:=22h$ and set~$C':=C+1$.
+The display preceding~(121) in~\cite[Section~8, p.~43]{openai} gives~$\kappa=C'A_0=10^{12}(22h+1)>22h$.
 The resulting graph comes with a~partition of its vertices and one designated \emph{representative} in each part.
 Keep only the edges between different parts and divide their weights by~$22$.
 All retained edges join representatives, and their total weight is bounded in terms of~$h$~\cite[Proposition~7.1, Lemma~8.1 and~(126)]{openai}.
@@ -241,7 +248,9 @@ Each move adds exactly one crossing edge of weight~$h/\nu$ and can separate at~m
 The required lower bound on the cut weight thus increases by at~most~$h(\nu-1)/\nu^2\leqslant h/\nu$, so it holds after each move.
 \end{proof}
 
-\section{A~hierarchy of cuts in a~Cartesian power}
+We call~$J$ \emph{positive} if its input formula is satisfiable and \emph{negative} otherwise.
+
+\section{Hierarchy of cuts in a~Cartesian power}
 
 Let~$T$ be a~\emph{rooted binary tree} with leaf set~$V(G)$, in which every internal node has two children.
 Write~$L(u)$ for the \emph{leaf set} of the subtree rooted at~$u$.
@@ -252,53 +261,61 @@ Write~$B_T(x)$ for the nodes on this path other than~$x$.
 
 % lax begin Lax113256.CartesianPower
 \begin{lemma}\label{lem:power}
-Let~$J$ be the graph of \cref{lem:base} for fixed~$h$, and set~$\nu:=|V(J)|$.
-In the satisfiable case the cut given there has at~least~$\eta\nu$ vertices on each side, where~$\eta:=1/40000$.
-One can construct in polynomial time a~loopless multigraph~$M$ on~$n\geqslant h$ vertices.
-Set~$s:=n^2$ and~$\beta:=1/\eta+2$.
-In the satisfiable case there is a~rooted binary tree~$T$ with leaf set~$V(M)$ such that \begin{equation}\label{eq:branch} \sum_{u\in B_T(x)} |E_u|\leqslant \beta s \qquad\text{for every }x\in V(M). \end{equation}
-In the unsatisfiable case, every~$S\subseteq V(M)$ satisfies $|\partial S|\geqslant h|S|(n-|S|)$.
+For fixed~$h$, a~polynomial-time algorithm transforms the graph~$J$ of~\cref{lem:base}, with balance constant~$\eta:=1/40000$, into a~loopless multigraph~$M$ on~$n\geqslant h$ vertices such that
+\begin{itemize}
+  \item if~$J$ is positive, there is a~rooted binary tree~$T$ with leaf set~$V(M)$ satisfying \begin{equation}\label{eq:branch} \sum_{u\in B_T(x)} |E_u|\leqslant (1/\eta+2)n^2 \qquad\text{for every }x\in V(M), \end{equation}
+  \item and if~$J$ is negative, $|\partial S|\geqslant h|S|(n-|S|)$ for every~$S\subseteq V(M)$.
+\end{itemize}
 \end{lemma}
 % lax end
 
 \begin{proof}
 We construct~$M$ by rounding the edge weights of a~Cartesian power of~$J$.
-Set~$q:=1-\eta$.
+Set~$\nu:=|V(J)|$ and~$q:=1-\eta$.
 Choose an integer~$d\geqslant1$ with $2^d\geqslant h$ and~$dWq^{d-1}\leqslant1$, where~$W$ is the bound on the total edge weight in \cref{lem:base}.
 Since~$q<1$, such a~$d$ exists and depends only on~$h$.
 In the Cartesian power~$J^{\square d}$, an edge changing one coordinate along~$e\in E(J)$ has weight~$w(e)/\nu^{d-1}$.
 The number of vertices is~$n:=\nu^d$, which is at~least~$h$ since~$\nu\geqslant2$.
 
-In the satisfiable case, we construct~$T$ from the root down, as in \cref{fig:coordinate-splits}.
-Let~$S_\ast\subset V(J)$ be one side of the balanced cut from \cref{lem:base}.
+If~$J$ is positive, let~$S_\ast\subset V(J)$ be one side of the balanced cut of~\cref{lem:base}.
+We construct~$T$ from the root down as in~\cref{fig:coordinate-splits}.
 The leaf set at the root is~$V(J)^d$, the set of all tuples~$x=(x_1,\ldots,x_d)$.
 At each node~$u$ of depth~$j<d$, create two children with leaf sets \[ \{x\in L(u) : x_{j+1}\in S_\ast\} \qquad\text{and}\qquad \{x\in L(u) : x_{j+1}\notin S_\ast\}. \]
-In~$L(u)$, each of the first~$j$ coordinates ranges over a~prescribed side of the cut, and the remaining coordinates range over~$V(J)$.
-Each side has at~most~$q\nu$ vertices, so $|L(u)|\leqslant(q\nu)^j\nu^{d-j}=nq^j$.
-Group the tuples in~$L(u)$ that agree outside coordinate~$j+1$.
-Each group has one tuple for each of the~$\nu$ values of~$x_{j+1}$, so there are $|L(u)|/\nu$ groups, each inducing a~copy of~$J$.
-The edges joining the leaf sets of the two children of~$u$ change only coordinate~$j+1$ and form one copy of $\partial_J S_\ast$ in each group.
-Thus \[ w(E_u)=\frac{|L(u)|}{\nu}\,\frac{w(\partial_J S_\ast)}{\nu^{d-1}} =\frac{|L(u)|}{n}w(\partial_J S_\ast)\leqslant q^j. \]
 
-\begin{figure}[htbp]
-\centering
-\input{figures/coordinate-splits}
-\caption{In the Cartesian cube of the path~\mbox{$1$--$2$--$3$--$4$}, circled numbers count edges between child leaf sets.
-Each edge weighs~$1/16$, so the branch to~$x$ has total weight~$35/16$.}
-\label{fig:coordinate-splits}
-\end{figure}
+\noindent\begin{minipage}{\linewidth}
+\begin{claim}\label{clm:split-weight}
+At every node~$u$ of depth~$j<d$, the split has weight \[ w(E_u)=\frac{|L(u)|}{n}\,w(\partial_J S_\ast)\leqslant q^j. \]
+\end{claim}
+
+\begin{claimproof}
+Group the tuples in~$L(u)$ that agree outside coordinate~$j+1$.
+This coordinate ranges over all~$\nu$ vertices of~$J$, so each group induces a~copy of~$J$ and there are~$|L(u)|/\nu$ groups.
+Every edge of~$E_u$ changes coordinate~$j+1$, and the edges of~$E_u$ in each copy correspond exactly to~$\partial_J S_\ast$.
+Each copy therefore contributes~$w(\partial_J S_\ast)/\nu^{d-1}$, giving the equality since~$n=\nu^d$.
+Each of the first~$j$ coordinates ranges over a~side of size at~most~$q\nu$, so~$|L(u)|\leqslant(q\nu)^j\nu^{d-j}=nq^j$.
+The inequality follows because~$w(\partial_J S_\ast)\leqslant1$ by~\cref{lem:base}.
+\end{claimproof}
+\end{minipage}
 
 At a~node~$u$ of depth~$d$, all coordinates are restricted.
 For each coordinate, at~most $(q\nu)^{d-1}$ choices of the other entries occur in~$L(u)$.
-Each choice gives a~copy of~$J$ of weight at~most~$W/\nu^{d-1}$, so the edges inside~$L(u)$ have total weight at~most~$dWq^{d-1}$.
+Each choice gives a~copy of~$J$ of weight at~most~$W/\nu^{d-1}$, so the edges inside~$L(u)$ have total weight at~most~$dWq^{d-1}\leqslant1$ by the choice of~$d$.
 Continue splitting each such set in two until each leaf represents a~single tuple.
 Each edge inside~$L(u)$ is counted only at the split separating its endpoints.
-The weight counted along any branch is therefore at~most $\sum_{j=0}^{d-1}q^j+dWq^{d-1}\leqslant 1/\eta+1$.
+Together with~\cref{clm:split-weight}, this bounds the weight along any branch by~$\sum_{j=0}^{d-1}q^j+dWq^{d-1}\leqslant 1/\eta+1$.
+
+\begin{figure}[H]
+\centering
+\input{figures/coordinate-splits}
+\caption{In the Cartesian cube of~\mbox{$1$--$2$--$3$--$4$}, the splits by~$S_\ast:=\{1,2\}$ contribute~$1+1/2+1/4\leqslant1/\eta$ along the marked branch.
+The refinement below~$u$ adds~$(4+2+1)/16\leqslant1$, for a~total branch weight of~$35/16$.}
+\label{fig:coordinate-splits}
+\end{figure}
 
 % lax begin Lax113256.PowerCuts
-In the unsatisfiable case, fix~$S\subseteq V(J)^d$.
+If~$J$ is negative, fix~$S\subseteq V(J)^d$.
 For each copy~$Q$ of~$J$ obtained by fixing all but one coordinate, set~$t_Q:=|S\cap V(Q)|$.
-The cut in~$Q$ separates~$t_Q(\nu-t_Q)$ pairs, so its weight before scaling is at~least~$h\,t_Q(\nu-t_Q)/\nu^2$ by \cref{lem:base}.
+The cut in~$Q$ separates~$t_Q(\nu-t_Q)$ pairs, so its weight before scaling is at~least~$h\,t_Q(\nu-t_Q)/\nu^2$ by~\cref{lem:base}.
 Each edge of~$J^{\square d}$ belongs to exactly one such copy.
 Scaling by $1/\nu^{d-1}$ and summing gives \[ w(\partial S)\geqslant \frac{h}{\nu^{d+1}}\sum_Q t_Q(\nu-t_Q). \]
 To lower-bound this sum, take arbitrary~$x,y\in V(J)^d$ and set \[ z_i:=(y_1,\ldots,y_i,x_{i+1},\ldots,x_d) \qquad(0\leqslant i\leqslant d). \]
@@ -316,12 +333,12 @@ For a~cut~$U\times V(J)^{d-1}$, the fraction of tuples on this side is~$|U|/\nu$
 \begin{figure}[htbp]
 \centering
 \input{figures/coordinate-changes}
-\caption{Filled dots form~$S$ in the Cartesian square of the path~\mbox{$1$--$2$--$3$}.
-Setting the first coordinate to~$3$ brings all~$3$ starts to~$(3,1)$, so each exit in~$Q$ is counted~$3$ times.}
+\caption{Each of the~$t_Q(\nu-t_Q)$ exits in~$Q$ occurs on~$\nu^{i-1}\nu^{d-i}=\nu^{d-1}$ chains, one for each choice of the bracketed entries.
+Every chain from~$S$ to~$\setcomplement{S}$ has a~first exit.}
 \label{fig:coordinate-changes}
 \end{figure}
 
-Set~$V(M):=V(J)^d$.
+Set~$V(M):=V(J)^d$ and~$s:=n^2$.
 If two distinct tuples are joined in~$J^{\square d}$ by edges of total weight~$b$, join them in~$M$ by $\lceil sb\rceil$ parallel edges.
 Every cut now has size at~least~$s$ times its weight in the product.
 Rounding adds less than $1$ per pair, hence less than~$s$ in total.
@@ -331,13 +348,12 @@ The product has total edge weight at~most~$dW$, so~$M$ has at~most~$s(dW+1)$ edg
 
 \section{Cubic bipartite graphs}
 
-We replace each vertex of~$M$ by a~copy of the same bipartite graph, with two vertices of degree~$2$ reserved for each incident edge.
+We replace each vertex of~$M$ by a~copy of the same subcubic bipartite graph, with two vertices of degree~$2$ reserved for each incident edge.
 Equal copy sizes ensure that a~union of copies contains the same fraction of vertices as its index set in~$M$.
 
 % lax begin Lax113256.PortExpanders
 \begin{lemma}\label{lem:expander}
-There are a~positive integer~$c$ and a~constant~$\gamma>0$ such that for each integer~$b\geqslant1$ one can construct in time polynomial in~$b$ a~simple bipartite graph~$F$ of order at~most~$cb$ and edge expansion at~least~$\gamma$.
-Its vertices have degree $2$ or $3$.
+There are a~positive integer~$c$ and a~constant~$\gamma>0$ such that for each integer~$b\geqslant1$ one can construct in time polynomial in~$b$ a~simple subcubic bipartite graph~$F$ with at~most~$cb$ vertices, minimum degree~$2$, and edge expansion at~least~$\gamma$.
 The vertices of degree~$2$ induce a~disjoint union of at~least~$b+2$ edges.
 \end{lemma}
 % lax end
@@ -355,15 +371,16 @@ To check expansion, fix~$U\subseteq V(F)$ and group each original vertex with it
 Set~$t:=|\partial_F U|$ and~$U_0:=U\cap V(D)$.
 The paths for distinct edges are edge-disjoint, so $|\partial_D U_0|\leqslant t$.
 At~most~$t$ groups meet both sides of~$U$, since the groups are connected and disjoint.
-It follows that \[ \min\{|U|,|V(F)\setminus U|\} \leqslant 4\min\{|U_0|,m-|U_0|\}+4t \leqslant 4(1+\gamma_0^{-1})t .\qedhere \]
+It follows that \[ \min\{|U|,|V(F)\setminus U|\} \leqslant 4\min\{|U_0|,m-|U_0|\}+4t \leqslant 4\left(1+\frac{1}{\gamma_0}\right)t .\qedhere \]
 \end{proof}
 
 % lax begin Lax113256.CubicReplacement
 \begin{proposition}\label{prop:gap}
-There exist constants~$C\in\mathbb N$ and~$\delta>0$ such that, for each fixed integer~$h\geqslant1$, the reduction produces a~simple cubic bipartite graph~$G$ with the following properties.
-Let~$s$ be as in \cref{lem:power}.
-In the satisfiable case there is a~rooted binary tree~$T$ with leaf set~$V(G)$ such that \[ \sum_{u\in B_T(x)} |E_u|\leqslant Cs \qquad\text{for every }x\in V(G). \]
-In the unsatisfiable case, every~$S\subseteq V(G)$ satisfies \[ |\partial S|\geqslant \delta hs\,p(1-p),\qquad p:=|S|/|V(G)|. \]
+There are constants~$C\in\mathbb N$ and~$\delta>0$ such that, for each fixed integer~\mbox{$h\geqslant1$}, a~polynomial-time algorithm transforms the multigraph~$M$ of~\cref{lem:power}, with~$s:=|V(M)|^2$, into a~simple cubic bipartite graph~$G$ for which
+\begin{itemize}
+  \item if~$J$ is positive, there is a~rooted binary tree~$T$ with leaf set~$V(G)$ such that $\sum_{u\in B_T(x)}|E_u|\leqslant Cs$ for every leaf~$x$,
+  \item and if~$J$ is negative, $|\partial S|\geqslant\delta hs\,p(1-p)$ for every~$S\subseteq V(G)$, where~$p:=|S|/|V(G)|$.
+\end{itemize}
 \end{proposition}
 % lax end
 
@@ -381,14 +398,15 @@ Each such edge is new because its endpoints lie on distinct edges of the induced
 This gives a~simple cubic bipartite graph on~$n\ell$ vertices in polynomial time.
 % lax end
 
-In the satisfiable case every edge incident with~$x$ is counted on the branch~$B_T(x)$ in~\cref{eq:branch}.
-Thus~$\Delta(M)\leqslant\beta s$ and~$\ell\leqslant c\beta s$.
+If~$J$ is positive, every edge incident with~$x$ is counted on the branch~$B_T(x)$ in~\cref{eq:branch}.
+Thus~$\Delta(M)\leqslant\beta s$ and~$\ell\leqslant c\beta s$, where~$\beta:=1/\eta+2$.
 Replace each leaf~$x$ by a~rooted binary tree with leaf set~$V(F_x)$.
 Each original split counts two edges for each edge it counted in~$M$.
-A~branch inside the tree for~$F_x$ counts at~most $3\ell/2$ further edges, all internal to the copy.
+The splits in the tree replacing~$x$ count each edge of~$G$ with both ends in~$F_x$ once, at the least common ancestor of its endpoints.
+Since~$G$ is cubic, the~$\ell$ vertices of~$F_x$ span at~most~$3\ell/2$ edges.
 Thus~$C:=\beta(2+2c)$ suffices.
 
-In the unsatisfiable case, round a~set~$S\subseteq V(G)$ to whole copies by majority, breaking ties arbitrarily.
+If~$J$ is negative, fix~$S\subseteq V(G)$ and round it to whole copies by majority, breaking ties arbitrarily.
 Let~$R\subseteq V(M)$ index the copies included, and let~$j$ be the number of vertices that change sides.
 Set~$z:=|R|/n$ and~$t:=|\partial_G S|$.
 \cref{lem:expander} gives~$j\leqslant t/\gamma$.
@@ -400,7 +418,7 @@ Using $|p(1-p)-z(1-z)|=|p-z||1-p-z|\leqslant |p-z|$ gives \[ sh\,p(1-p)\leqslant
 This proves the claim with~$\delta:=(1+2/\gamma)^{-1}$.
 \end{proof}
 
-\section{From cuts to width}\label{sec:decompositions}
+\section{From cuts to widths}\label{sec:decompositions}
 
 In the satisfiable case, reading the leaves of the tree in~\cref{prop:gap} from left to right bounds cutwidth, and recursively deleting endpoints of edges joining the two child leaf sets bounds treedepth.
 For the converse, every tree decomposition has a~bag meeting every edge crossing some cut with at~least~$|V(G)|/3$ vertices on each side.
@@ -429,9 +447,9 @@ Each split~$u$ adds at~most $|E_u|$ vertices, so the height is at~most~$k$.
 \begin{figure}[htbp]
 \centering
 \input{figures/prefix-cut}
-\caption{The arcs are the edges of~$G$.
-The three leaving the prefix~$\{1,\ldots,5\}$ label the least common ancestors of their endpoints on the branch to~$x=6$.
-Selecting endpoint~$2$ of edge~\mbox{$2$--$8$} gives the root of the elimination tree at right.}
+\caption{In the Cartesian square of~\mbox{$1$--$2$--$3$}, each edge leaving the prefix~$\{1,\ldots,6\}$ is labeled by the set~$E_t$ containing it.
+The paths from~$6$ and~$8$ meet at~$u$, so~$e=\{6,8\}\in E_u$.
+Choosing the middle column at the root gives the chain~\mbox{$4$--$6$--$7$} in the elimination tree.}
 \label{fig:prefix-cut}
 \end{figure}
 
@@ -447,7 +465,6 @@ Every edge of $\partial S$ meets~$B$.
 In the unsatisfiable case \cref{prop:gap} gives \[ 3(\tw(G)+1)\geqslant 3|B|\geqslant \tfrac29 \delta hs . \]
 Since~$k\leqslant(C+1)s$, choosing $2\delta h/27>r(C+1)+1$ proves \cref{thm:main}.
 % lax end
-
 \end{proof}
 
 \begin{proof}[Proof of \cref{cor:layouts}]

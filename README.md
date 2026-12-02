@@ -1,6 +1,6 @@
 # Constant-Factor Hardness of Treewidth and Related Parameters
 
-This local Lax submission follows Édouard Bonnet’s 11-page manuscript. Theorem 1 gives the joint treedepth/cutwidth versus treewidth gap for every fixed real factor greater than 1 on simple cubic bipartite graphs. Corollary 2 gives gaps for 14 further objectives. Both statements use explicit polynomial-time reductions from 3-CNF with finite stack alphabets.
+This local Lax submission follows Édouard Bonnet’s manuscript. Theorem 1 gives the joint treedepth/cutwidth versus treewidth gap for every fixed real factor greater than 1 on simple cubic bipartite graphs. Corollary 2 gives gaps for 14 further objectives. Both statements use explicit polynomial-time reductions from 3-CNF with finite stack alphabets.
 
 The sibling submission `lax-641446` owns Lemma 3, including the balance and bounded-total-weight conditions. Its proof uses the representative structure in OpenAI’s construction. [Lemma 3](../uniform-sparsest-cut-hardness/concepts/Lax641446/ReweightedInstances.lean) · [Lean proof](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/ReweightedInstances.lean) · [Certificate search and upstream proof status](../uniform-sparsest-cut-hardness/README.md)
 
