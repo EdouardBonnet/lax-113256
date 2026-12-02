@@ -14,7 +14,7 @@ Theorem 1 has the following open dependencies in addition to the upstream score-
 - `PortExpanders.family` supplies the polynomial family of bipartite expanders with paired degree-2 ports from Lemma 5.
 - `CubicAssembly.construct` implements the port wiring, the lifted positive hierarchy, and the local counts on edges and moved vertices used in Proposition 6.
 
-Corollary 2 additionally uses `LayoutBounds.decomposition_widths` for the branch, carving, rank, boolean, mim, sim and clique-width comparisons and their stated linear variants, and `LayoutThreshold.writer` for the binary threshold transformation. The bisection and linear-arrangement comparisons have their own proofs.
+Corollary 2 additionally uses `LayoutBounds.decomposition_widths` for the branch, carving, rank, boolean, mim, sim and clique-width comparisons and their stated linear variants. The bisection and linear-arrangement comparisons have their own proofs. The binary threshold transformation has a finite-alphabet polynomial-time machine. It reads the order, copies the adjacency matrix, and writes the new threshold using a carry bounded by the order or 1. [Threshold writer](proofs/Lax113256Proofs/LayoutThreshold.lean) · [Binary arithmetic](proofs/Lax113256Proofs/ThresholdArithmetic.lean)
 
 ## Local validation
 

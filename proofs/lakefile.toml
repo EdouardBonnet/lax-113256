@@ -24,6 +24,12 @@ rev = "0c0840319318215fd7b36a9a822b81ce55cf6941"
 subDir = "proofs"
 
 [[require]]
+name = "Lax253009Proofs"
+git = "https://github.com/EdouardBonnet/lax-253009"
+rev = "36990a6252e73a45c2dfc55024d9b457fc1ca934"
+subDir = "proofs"
+
+[[require]]
 name = "Lax183560"
 git = "https://github.com/hendrikmolter/graph-parameters-functional-relations"
 rev = "fe4b2defb8288843d39df8ce62f07f9f147426a8"

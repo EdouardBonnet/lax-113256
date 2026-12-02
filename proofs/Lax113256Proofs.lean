@@ -4,9 +4,12 @@ import Lax113256Proofs.CubicReplacement
 import Lax113256Proofs.Cutwidth
 import Lax113256Proofs.LayoutBounds
 import Lax113256Proofs.LayoutHardness
+import Lax113256Proofs.LayoutThreshold
+import Lax113256Proofs.Polytime
 import Lax113256Proofs.PowerCuts
 import Lax113256Proofs.RoundedPower
 import Lax113256Proofs.Rounding
+import Lax113256Proofs.ThresholdArithmetic
 import Lax113256Proofs.Treedepth
 import Lax113256Proofs.Treewidth
 import Lax113256Proofs.WeightedHierarchy
