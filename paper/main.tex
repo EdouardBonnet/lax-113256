@@ -307,8 +307,8 @@ Together with~\cref{clm:split-weight}, this bounds the weight along any branch b
 \begin{figure}[H]
 \centering
 \input{figures/coordinate-splits}
-\caption{In the Cartesian cube of~\mbox{$1$--$2$--$3$--$4$}, the splits by~$S_\ast:=\{1,2\}$ contribute~$1+1/2+1/4\leqslant1/\eta$ along the marked branch.
-The refinement below~$u$ adds~$(4+2+1)/16\leqslant1$, for a~total branch weight of~$35/16$.}
+\caption{The marked branch in the Cartesian cube of~\mbox{$1$--$2$--$3$--$4$}.
+Splits by~$S_\ast:=\{1,2\}$ contribute~\mbox{$1+1/2+1/4\leqslant1/\eta$}, and splits below~$u$ add~\mbox{$(4+2+1)/16\leqslant1$}.}
 \label{fig:coordinate-splits}
 \end{figure}
 
@@ -376,9 +376,9 @@ It follows that \[ \min\{|U|,|V(F)\setminus U|\} \leqslant 4\min\{|U_0|,m-|U_0|\
 
 % lax begin Lax113256.CubicReplacement
 \begin{proposition}\label{prop:gap}
-There are constants~$C\in\mathbb N$ and~$\delta>0$ such that, for each fixed integer~\mbox{$h\geqslant1$}, a~polynomial-time algorithm transforms the multigraph~$M$ of~\cref{lem:power}, with~$s:=|V(M)|^2$, into a~simple cubic bipartite graph~$G$ for which
+There are constants~$C\in\mathbb N$ and~$\delta>0$ such that, for each fixed integer~\mbox{$h\geqslant1$}, a~polynomial-time algorithm transforms the multigraph~$M$ obtained from~$J$ in~\cref{lem:power}, with~$s:=|V(M)|^2$, into a~simple cubic bipartite graph~$G$ for which
 \begin{itemize}
-  \item if~$J$ is positive, there is a~rooted binary tree~$T$ with leaf set~$V(G)$ such that $\sum_{u\in B_T(x)}|E_u|\leqslant Cs$ for every leaf~$x$,
+  \item if~$J$ is positive, there is a~rooted binary tree~$T$ with leaf set~$V(G)$ in which every leaf~$x$ satisfies~$\sum_{u\in B_T(x)}|E_u|\leqslant Cs$,
   \item and if~$J$ is negative, $|\partial S|\geqslant\delta hs\,p(1-p)$ for every~$S\subseteq V(G)$, where~$p:=|S|/|V(G)|$.
 \end{itemize}
 \end{proposition}
@@ -409,7 +409,7 @@ Thus~$C:=\beta(2+2c)$ suffices.
 If~$J$ is negative, fix~$S\subseteq V(G)$ and round it to whole copies by majority, breaking ties arbitrarily.
 Let~$R\subseteq V(M)$ index the copies included, and let~$j$ be the number of vertices that change sides.
 Set~$z:=|R|/n$ and~$t:=|\partial_G S|$.
-\cref{lem:expander} gives~$j\leqslant t/\gamma$.
+Within each copy the number of vertices moved is the size of the smaller side, so summing the expansion bound in~\cref{lem:expander} over the copies gives~$\gamma j\leqslant t$.
 Each changed vertex is incident with at~most one edge between copies.
 In the rounded cut there are exactly $2|\partial_M R|$ such edges, so \[ sh\,z(1-z)\leqslant |\partial_M R|\leqslant (t+j)/2 . \]
 Also $|p-z|\leqslant j/(n\ell)$.
@@ -425,7 +425,9 @@ For the converse, every tree decomposition has a~bag meeting every edge crossing
 In the unsatisfiable case~$\Omega(hs)$ edges cross this cut, so the bag contains $\Omega(hs)$ vertices because~$G$ is cubic.
 
 \begin{proof}[Proof of \cref{thm:main}]
-Set~$k:=Cs+1$, with~$h$ to be chosen in terms of~$r$.
+Let~$C$ and~$\delta$ be the constants of~\cref{prop:gap}.
+For the given ratio~$r>1$, fix an integer~$h>\frac{27}{2\delta}\bigl(r(C+1)+1\bigr)$.
+Apply the reduction with this~$h$ and set~$k:=Cs+1$.
 % lax begin Lax113256Proofs.Cutwidth.order_bound
 In the satisfiable case order the leaves of the tree in \cref{prop:gap} from left to right.
 For any proper prefix, let~$x$ be the first leaf outside it (see~\cref{fig:prefix-cut}).
@@ -454,16 +456,16 @@ Choosing the middle column at the root gives the chain~\mbox{$4$--$6$--$7$} in t
 \end{figure}
 
 % lax begin Lax113256.WidthBounds
-For the converse, set~$v:=|V(G)|$ and take a~tree decomposition of width $\tw(G)$.
-It has a~bag~$B$ such that every component of~$G-B$ has at~most~$v/2$ vertices.
+For the converse, set~$N:=|V(G)|$ and take a~tree decomposition of width~$\tw(G)$.
+It has a~bag~$B$ such that every component of~$G-B$ has at~most~$N/2$ vertices.
 To see this, assign each vertex to a~bag containing it and take a~centroid of the resulting weighted tree.
-The components of~$G-B$, together with the singletons in~$B$, partition~$V(G)$ into parts of size at~most~$v/2$.
-If one part has at~least~$v/3$ vertices, take it as~$S$.
-Otherwise form~$S$ by adding parts until $|S|\geqslant v/3$.
-In either case~$v/3\leqslant |S|\leqslant 2v/3$.
+The components of~$G-B$, together with the singletons in~$B$, partition~$V(G)$ into parts of size at~most~$N/2$.
+If one part has at~least~$N/3$ vertices, take it as~$S$.
+Otherwise form~$S$ by adding parts until $|S|\geqslant N/3$.
+In either case~$N/3\leqslant |S|\leqslant 2N/3$.
 Every edge of $\partial S$ meets~$B$.
-In the unsatisfiable case \cref{prop:gap} gives \[ 3(\tw(G)+1)\geqslant 3|B|\geqslant \tfrac29 \delta hs . \]
-Since~$k\leqslant(C+1)s$, choosing $2\delta h/27>r(C+1)+1$ proves \cref{thm:main}.
+In the unsatisfiable case, \cref{prop:gap} gives~$3(\tw(G)+1)\geqslant 3|B|\geqslant \tfrac29\delta hs$.
+By the choice of~$h$ and since~$s\geqslant1$, we obtain \[ \tw(G)\geqslant \frac{2\delta hs}{27}-1 > r(C+1)s \geqslant r(Cs+1)=rk. \qedhere \]
 % lax end
 \end{proof}
 
@@ -476,12 +478,12 @@ In any carving decomposition, take a~centroid for the unit weights on the leaves
 Its largest branch contains between $1/3$ and $1/2$ of the leaves, so the width in the unsatisfiable case is at~least $2\delta hs/9$.
 
 % lax begin Lax113256.LayoutBounds
-Set~$v:=|V(G)|$, which is even.
+Set~$N:=|V(G)|$, which is even.
 The middle cut of the order from the proof of \cref{thm:main} is a~bisection of cost at~most~$Cs$.
 Every bisection in the unsatisfiable case costs at~least~$\delta hs/4$.
 The sum of the prefix cut sizes equals the sum of the edge lengths, since an edge of length~$j$ crosses exactly~$j$ prefixes.
-In the satisfiable case this sum is at~most $(v-1)Cs$.
-In the unsatisfiable case every order has sum at~least \[ \delta hs\sum_{i=1}^{v-1}\frac{i}{v}\left(1-\frac{i}{v}\right) =\delta hs\,\frac{v^2-1}{6v}. \]
+In the satisfiable case this sum is at~most~$(N-1)Cs$.
+In the unsatisfiable case every order has sum at~least \[ \delta hs\sum_{i=1}^{N-1}\frac{i}{N}\left(1-\frac{i}{N}\right) =\delta hs\,\frac{N^2-1}{6N}. \]
 % lax end
 
 In a~subcubic graph a~cut of size~$t$ contains a~matching of size at~least~$t/24$ induced in the whole graph.
