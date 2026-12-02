@@ -65,5 +65,11 @@ git = "https://github.com/lax-archive/lax-submissions"
 rev = "0503df0eaf4e41104b9a3aa31e3e028b5adf7a0e"
 subDir = "ram-linear-time/concepts"
 
+[[require]]
+name = "Lax271696Proofs"
+git = "https://github.com/lax-archive/lax-submissions"
+rev = "0503df0eaf4e41104b9a3aa31e3e028b5adf7a0e"
+subDir = "ram-linear-time/proofs"
+
 [[lean_lib]]
 name = "Lax113256Proofs"

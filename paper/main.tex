@@ -498,10 +498,12 @@ Every one of the four cut measures for rank-width, boolean-width, mim-width, and
 The carving-width bounds above give a~gap for all four widths.
 For their linear variants, at~most~$Cs$ edges leave any prefix of the order in the satisfiable case, while at~least~$\delta hs/4$ edges leave the middle prefix of every order in the unsatisfiable case.
 
+% lax begin Lax113256Proofs.CliqueLayouts.label_widths
 Both clique-width and linear clique-width are at~least rank-width~\cite{os}.
 In the satisfiable case, process vertices in the order of cutwidth at~most~$Cs$.
 Give each earlier vertex with a~later neighbor its own label, and use a~common label for all finished vertices.
 With one extra label for the incoming vertex this gives a~linear clique-width expression using at~most~$Cs+2$ labels.
+% lax end
 Choosing~$h$ sufficiently large makes each of the gaps larger than~$r$.
 \end{proof}
 

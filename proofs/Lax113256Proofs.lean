@@ -1,14 +1,17 @@
 import Lax113256Proofs.CartesianPower
 import Lax113256Proofs.Carving
+import Lax113256Proofs.CliqueLayouts
 import Lax113256Proofs.CoordinateSplits
 import Lax113256Proofs.CubicReplacement
 import Lax113256Proofs.CutLayouts
 import Lax113256Proofs.CutMatchings
 import Lax113256Proofs.Cutwidth
 import Lax113256Proofs.EdgeBranches
+import Lax113256Proofs.ExpressionCuts
 import Lax113256Proofs.LayoutBounds
 import Lax113256Proofs.LayoutHardness
 import Lax113256Proofs.LayoutThreshold
+import Lax113256Proofs.LinearExpressions
 import Lax113256Proofs.Polytime
 import Lax113256Proofs.PowerCuts
 import Lax113256Proofs.RoundedPower
