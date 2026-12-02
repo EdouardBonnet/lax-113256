@@ -8,4 +8,5 @@ import Lax113256Proofs.PowerCuts
 import Lax113256Proofs.Rounding
 import Lax113256Proofs.Treedepth
 import Lax113256Proofs.Treewidth
+import Lax113256Proofs.WeightedHierarchy
 import Lax113256Proofs.WidthHardness
