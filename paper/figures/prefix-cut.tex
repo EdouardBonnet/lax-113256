@@ -1,0 +1,33 @@
+\begin{tikzpicture}[tuple diagram,
+    crossing/.style={draw=link, line width=1.15pt},
+    graph arc/.style={draw=black!63, line width=.65pt}]
+  \node[figure heading] at (0,.65) {Leaf order and prefix cut};
+  \drawthreeleveltree{order}{8}{.74}
+  \marktreebranch{order}{1}{2}{5}
+
+  \foreach \level/\index/\side/\first/\last in {0/0/right/2/8,1/1/right/5/7,2/2/left/5/6}
+    \node[above \side,inner sep=2pt] at (order-\level-\index) {$\first$--$\last$};
+
+  \begin{scope}[shift={(order-3-0)}]
+    \draw[densely dashed] (4.5,.12) -- (4.5,-1.40);
+    \newcommand{\leafarc}[4]{%
+      \draw[#1] (#2,0) .. controls (#2,-#4) and (#3,-#4) .. (#3,0);}
+    \foreach \first/\last/\depth in {0/1/.33,0/2/.63,2/3/.33,6/7/.33}
+      \leafarc{graph arc}{\first}{\last}{\depth}
+    \foreach \first/\last/\depth in {1/7/1.75,4/6/.95,4/5/.47}
+      \leafarc{crossing}{\first}{\last}{\depth}
+    \foreach \i in {1,...,8}
+      \node[tree number,minimum size=12pt] at ({\i-1},0) {$\i$};
+  \end{scope}
+
+  \begin{scope}[xshift=7.15cm]
+    \node[figure heading] at (0,.65) {Elimination tree};
+    \foreach \i/\xx/\yy in {2/0/0,3/-1/-.80,7/1/-.80,1/-1.55/-1.60,
+        4/-.45/-1.60,5/.55/-1.60,8/1.55/-1.60,6/.55/-2.40}
+      \coordinate (elim-\i) at (\xx,\yy);
+    \foreach \parent/\child in {2/3,2/7,3/1,3/4,7/5,7/8,5/6}
+      \draw[tree edge] (elim-\parent) -- (elim-\child);
+    \foreach \i in {1,...,8}
+      \node[tree number,minimum size=13pt] at (elim-\i) {$\i$};
+  \end{scope}
+\end{tikzpicture}

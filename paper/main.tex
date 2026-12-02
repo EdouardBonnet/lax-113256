@@ -1,0 +1,463 @@
+% Compile with latexmk -pdf main.tex or with pdfLaTeX and BibTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+% Small caps in italic text and bold headings.
+\AtBeginDocument{%
+  \DeclareFontShape{T1}{lmr}{m}{scit}{<->ssub*lmr/m/scsl}{}%
+  \DeclareFontShape{T1}{lmr}{bx}{sc}{<->ssub*cmr/bx/sc}{}}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{29,67,103}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figures/tuple-grid}
+\usepackage[colorlinks=true,allcolors=link,pdfusetitle,pdfauthor={Édouard Bonnet}]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+\urlstyle{same}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tw}{tw}
+\DeclareMathOperator{\pw}{pw}
+\DeclareMathOperator{\td}{td}
+\DeclareMathOperator{\cutw}{cutw}
+\DeclareMathOperator{\bw}{bw}
+\DeclareMathOperator{\val}{val}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\setcomplement}[1]{\mathpalette\drawcomplementbar{#1}}
+\newcommand{\drawcomplementbar}[2]{%
+  \vbox{\offinterlineskip\mathsurround=0pt
+    % Thicken the native accent with a full-width rule scaled to the math x-height.
+    \setbox0=\hbox{$#1x$}%
+    \hrule height .14\ht0
+    \kern -.11\ht0
+    \hbox{$#1\bar{#2}$}}}
+\setlength{\bibsep}{4pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+
+\title{Constant-Factor Hardness of Treewidth and Related Parameters}
+
+\author{Édouard Bonnet\thanks{This work was supported by the ANR project OPAL (ANR-26-CE48-5754).}\\[.3em]
+  \small CNRS, ENS de Lyon, Université Claude Bernard Lyon 1, LIP UMR 5668, Lyon, France\\
+  \small \href{mailto:edouard.bonnet@ens-lyon.fr}{\texttt{edouard.bonnet@ens-lyon.fr}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every fixed~$r>1$, it is $\NP$-hard to distinguish a~graph of treedepth and cutwidth at~most~$k$ from a~graph of treewidth greater than~$rk$.
+This holds for cubic bipartite graphs.
+With a~single reduction, we thus rule out a~polynomial-time approximation algorithm within any constant factor for treewidth, pathwidth, treedepth, cutwidth, clique-width, rank-width, mim-width, sim-width, \textsc{Minimum Linear Arrangement} and \textsc{Minimum Bisection}, under \mbox{$\PP \neq \NP$} alone.
+The proof leverages OpenAI's hardness result for \textsc{Uniform Sparsest Cut}.
+\end{abstract}
+
+\section{Introduction}
+
+Width parameters (such as treewidth, pathwidth, cutwidth, etc.) are important graph invariants in algorithmic and structural graph theory, but their approximability is still fairly poorly understood.
+Wu, Austrin, Pitassi, and Liu~\cite{wapl} proved that, under the Small Set Expansion Hypothesis (SSEH), a~graph of small pathwidth is hard to distinguish from one of arbitrarily larger treewidth.
+This rules out every constant approximation ratio for both parameters.
+However, the SSEH is an open strengthening of the Unique Games Conjecture~\cite[Theorem~1.4]{rs10}.
+
+Under \mbox{$\PP \ne \NP$} alone, inapproximability results were few and far between:
+The author ruled out a~factor of $1.00005$ (in particular, a~PTAS) for treewidth~\cite{bonnet}, and together with Neuen and Soko{\l}owski a~factor of $1.0003$ for treedepth~\cite{bns}.
+For pathwidth, Bodlaender et al.~\cite{bghk} had ruled out approximation within any fixed \emph{additive} error.
+We write $\tw, \pw, \td, \cutw$ for treewidth, pathwidth, treedepth, and cutwidth, respectively.
+\cref{sec:prelim} gives their definitions.
+We show that any contant-factor approximation for any of these parameters would imply that $\PP = \NP$.
+This builds on the recent constant-factor hardness of \textsc{Uniform Sparsest Cut}~\cite{openai}.
+
+\begin{theorem}\label{thm:main}
+For every fixed~$r>1$, given a~cubic bipartite graph~$G$ and a~positive integer~$k$, it is $\NP$-hard to distinguish $\max\{\td(G),\cutw(G)\}\leqslant k$ from $\tw(G)>rk$.
+\end{theorem}
+
+Since $\tw(G) \leqslant \pw(G) \leqslant \td(G)-1$ and $\pw(G) \leqslant \cutw(G)$, \cref{thm:main} gives the claimed hardness for each of the four parameters.
+The reduction is deterministic, and the produced graphs are simple and unweighted.
+Computing cutwidth exactly was previously known to be~$\NP$-hard on subcubic graphs~\cite{ms}, as was computing treewidth on cubic graphs~\cite{cubic} (without any approximation gaps).
+
+\begin{corollary}\label{cor:layouts}
+For every fixed~$r>1$, it is $\NP$-hard on cubic bipartite graphs to approximate branchwidth, carving-width, \textsc{Minimum Bisection}, or \textsc{Minimum Linear Arrangement} within a~factor of~$r$.
+The same holds for rank-width, mim-width, sim-width, clique-width, and boolean-width, as well as for the linear variant of each.
+\end{corollary}
+
+Among the problems in~\cref{cor:layouts}, the previous multiplicative gaps we know of under~\mbox{$\PP\ne\NP$} alone concern mim-width, sim-width, and their linear variants.
+Bergougnoux, Bonnet, and Duron~\cite{bbd} proved it $\NP$-hard to distinguish linear mim-width at~most~$1211$ from sim-width at~least~$1216$.
+The results of Dupr{\'e} la Tour, Lafond, and Ndiaye~\cite{dln} rule out factors below~$3/2$ for mim-width and linear mim-width, and below~$2$ for sim-width and linear sim-width.
+
+S{\ae}ther and Vatshelle~\cite[Corollary~4]{sv} state that mim-width admits no polynomial-time constant-factor approximation unless~\mbox{$\NP=\mathsf{ZPP}$}.
+For \textsc{Minimum Linear Arrangement}~\cite{ambuhl} and \textsc{Minimum Bisection}~\cite{khot}, a~PTAS was ruled out under~$\NP\not\subseteq\bigcap_{\epsilon>0}\mathsf{BPTIME}(2^{n^\epsilon})$.
+Under SSEH, every constant factor was ruled out for both problems~\cite{rst,wapl}, as well as for branchwidth, carving-width, rank-width, clique-width, boolean-width, and mim-width~\cite{yamazaki}.
+Yamazaki's proof also gives the gaps for linear rank-width, linear clique-width, linear boolean-width, and linear mim-width, since one vertex order witnesses all four upper bounds in the yes case.
+
+\paragraph{The reduction.}
+The starting point of the reduction is a~reweighting of the hard \textsc{Uniform Sparsest Cut} instances~\cite{openai}.
+We call $J$ such an instance, and $h$ the gap parameter (which can be set to any positive integer).
+The reweighting bounds the total edge weight of $J$ in terms of $h$ alone.
+Our task is to transform $J$ so that \emph{one} balanced cut of small weight implies a~recursive split into a~full \emph{carving-decomposition} (i.e., a binary tree whose leaves are in one-to-one correspondence with the vertices of the graph) where relatively few edges exit any subset formed by the leaves of a~rooted subtree. 
+The reduction simply consists of taking a~Cartesian power $J^{\square d}$ of~$J$.
+Then every vertex is replaced by a~subcubic expander, and vertex gadgets are linked in a~way that produces a~bipartite cubic graph.
+
+For positive instances, the recursive split naturally comes from applying the sparse cut coordinate by coordinate.
+At each step, the edge weight crossing between two siblings decreases geometrically, so the \emph{sum} of edge cuts along \emph{an entire branch} is controlled.
+(After we split along each coordinate, the remaining graph is small enough that the carving-decomposition can be picked arbitrarily.)
+This property means that the left-to-right order on the leaves of the carving-decomposition witnesses bounded cutwidth.
+A~witness of low treedepth can also readily be built.
+
+For negative instances, every cut with a~fraction~$p$ of the vertices on one side has weight at~least~$hp(1-p)$, both in~$J$ and in its power~\cite[Theorem~5]{bonsma}.
+To show that, fix any cut $(S,\setcomplement{S})$ in the power, and morph a~tuple (i.e., vertex of the power) in $S$ to another tuple in $\setcomplement{S}$ by changing one coordinate at a~time.
+The first time we move into $\setcomplement{S}$, all the coordinates but, say, the $i$th are fixed to $X=(a_1, \ldots, a_{i-1}, \bullet, a_{i+1}, \ldots, a_d)$.
+Note that $X$ induces a~copy of~$J$ and we just moved from one side of the cut to the other in the projection of $(S,\setcomplement{S})$ over~$X$.
+Thus, a~large fraction of edges in any cut of~$J$ implies the same in the cut $(S,\setcomplement{S})$.
+The absence of a~sparse cut in the Cartesian power implies a~lower bound on the treewidth of the eventual bipartite cubic graph.
+
+Our cubic bipartite instances also give hardness for \textsc{Interval Graph Completion}, since on cubic graphs the minimum number of edges in an interval supergraph is within a~factor of~$3$ of the \textsc{Minimum Linear Arrangement} cost~\cite[Section~1.5]{wapl}.
+For \textsc{Minimum Fill-In}, the same hardness follows by taking a~higher Cartesian power and replacing each vertex of degree~$D$ in the multigraph of~\cref{lem:power} by an expander of order~$\Theta(D)$.
+
+\paragraph{Related work.}
+As a~function of the optimum~$\text{OPT}$, the best known polynomial-time approximation ratio for treewidth is~$O(\sqrt{\log\text{OPT}})$, due to Feige, Hajiaghayi, and Lee~\cite{fhl}.
+Branchwidth and carving-width admit the same approximation ratio in terms of their respective optima.
+For branchwidth this follows from its comparison with treewidth~\cite{rs}, and for carving-width from approximating the treewidth of the line graph~\cite{hw}.
+Groenland et al.~\cite{gjnw} approximate pathwidth within a~factor of~$O(\text{OPT}\sqrt{\log\text{OPT}})$, and Czerwi{\'n}ski et al.~\cite{cnp} approximate treedepth within~$O(\text{OPT}\log^{3/2}\text{OPT})$.
+Both bounds also hold with the input treewidth in place of~$\text{OPT}$.
+
+On~$n$-vertex graphs, treewidth, branchwidth, and carving-width therefore admit an~$O(\sqrt{\log n})$-approximation.
+Arora, Rao, and Vazirani~\cite{arv} obtained this ratio for \textsc{Uniform Sparsest Cut}.
+\textsc{Minimum Linear Arrangement}~\cite{fl,chkr} and \textsc{Interval Graph Completion}, counting all edges of the interval supergraph~\cite{chkr}, admit a~ratio of~$O(\sqrt{\log n}\log\log n)$.
+For pathwidth and cutwidth, Bansal, Katzelnick, and Schwartz~\cite{bks} obtained a~ratio of~$\log^{1+o(1)}n$.
+Anand~\cite{anand} improved both ratios to~$O(\log n)$ and obtained the same guarantee for treedepth.
+R{\"a}cke~\cite{racke} obtained an~$O(\log n)$-approximation for \textsc{Minimum Bisection}.
+
+For each prefix of a~vertex order, count the edges joining it to the remaining vertices.
+\textsc{Minimum Linear Arrangement} minimizes the sum of these counts over all orders, and \textsc{Minimum Bisection} minimizes the count at the prefix of size~$\lfloor n/2\rfloor$.
+Wu et al.~\cite[Theorem~4.1]{wapl} derive a~gap for these two objectives from the SSEH reduction of Raghavendra, Steurer, and Tulsiani~\cite{rst}.
+For arbitrarily small fixed~$\varepsilon>0$, the yes case admits a~vertex order in which $O(\varepsilon |E(G)|)$ edges leave each prefix.
+In the no case, every cut with at~least~$|V(G)|/10$ vertices on each side has $\Omega(\sqrt{\varepsilon}\,|E(G)|)$ crossing edges.
+Yamazaki~\cite{yamazaki} observed that ruling out all constant ratios for treewidth also rules them out for branchwidth, carving-width, and clique-width.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\paragraph{Graph notation and definitions.}
+All graphs are finite and undirected.
+For a~graph~$G$, write~$V(G)$ and~$E(G)$ for its vertex and edge sets, and~$\Delta(G)$ for its maximum degree.
+A~graph is \emph{subcubic} if~$\Delta(G)\leqslant 3$ and \emph{cubic} if every vertex has degree $3$.
+A~graph is \emph{bipartite} if its vertices can be partitioned into two sets with one end of every edge in each set.
+The \emph{bipartite double cover} of~$G$ has two copies~$v_0,v_1$ of each vertex~$v$ and two edges~$u_0v_1,u_1v_0$ for each edge~$uv$ of~$G$.
+For a~vertex~$x$, its \emph{neighborhood}~$N(x)$ is the set of its neighbors, and its \emph{closed neighborhood} is~$N[x]:=N(x)\cup\{x\}$.
+The \emph{line graph} of~$G$ has vertex set~$E(G)$, with two edges adjacent when they share an endpoint.
+A~set~$S\subseteq V(G)$ defines a~\emph{cut} $(S,\setcomplement{S})$, where~$\setcomplement{S}:=V(G)\setminus S$.
+An edge \emph{crosses} the cut if its endpoints lie on opposite sides.
+We call the crossing edges the \emph{edges of the cut} and their set~$\partial S$ the \emph{edge boundary} of~$S$.
+In a~multigraph we count edges with multiplicity.
+For edge weights~$w$, the \emph{weight} of an edge set~$F$ is~$w(F):=\sum_{e\in F}w(e)$.
+The \emph{size} of the cut is~$|\partial S|$, and its \emph{weight} is~$w(\partial S)$.
+A~graph has \emph{edge expansion} at~least~$\gamma$ if $|\partial S|\geqslant\gamma\min\{|S|,|\setcomplement{S}|\}$ for every~$S\subseteq V(G)$.
+
+\paragraph{\textsc{Sparsest Cut}.}
+The input consists of a~graph with nonnegative edge weights and a~nonnegative \emph{demand}~$d_{uv}$ for each unordered pair of distinct vertices.
+The demand separated by~$S$ is~$d(S,\setcomplement{S}):=\sum_{u\in S,\,v\in\setcomplement{S}}d_{uv}$.
+When this demand is positive, the \emph{value} of the cut is \[ \val(S):=\frac{w(\partial S)}{d(S,\setcomplement{S})}. \]
+\emph{\textsc{Sparsest Cut}} asks for a~cut of minimum value among those with positive separated demand.
+In \emph{\textsc{Uniform Sparsest Cut}} every pair has unit demand, so~$d(S,\setcomplement{S})=|S||\setcomplement{S}|$ and the minimum is over nonempty proper subsets of~$V(G)$.
+
+\paragraph{Cartesian product and power.}
+The \emph{Cartesian product}~$G\square H$ has vertex set~$V(G)\times V(H)$.
+Vertices $(g,h)$ and $(g',h')$ are adjacent if and only if either~$g=g'$ and~$hh'\in E(H)$, or~$h=h'$ and~$gg'\in E(G)$.
+The \emph{Cartesian power}~$G^{\square d}$ is the product of~$d$ copies of~$G$.
+Fixing all but one coordinate gives a~copy of~$G$.
+
+\paragraph{Treewidth, pathwidth, and treedepth.}
+A~\emph{tree decomposition} of~$G$ consists of a~tree~$T$ and a~\emph{bag}~$B_t\subseteq V(G)$ for each node~$t\in V(T)$ such that \textup{(i)}~each edge of~$G$ has both ends in some bag and \textup{(ii)}~for each~$v\in V(G)$, the nodes~$t$ with~$v\in B_t$ induce a~nonempty connected subtree of~$T$.
+\emph{Treewidth} $\tw(G)$ is the minimum, over such decompositions, of the largest bag size minus $1$.
+\emph{Pathwidth} $\pw(G)$ restricts the tree to a~path.
+An \emph{elimination forest} is a~rooted forest with vertex set~$V(G)$ in which the ends of every edge of~$G$ are comparable in the ancestor order.
+\emph{Treedepth} $\td(G)$ is the minimum height of such a~forest, counting the vertices on a~longest root-to-leaf path.
+
+\paragraph{Vertex orders.}
+For an order~$v_1,\ldots,v_n$ of~$V(G)$, its~$i$-th \emph{prefix} is~$S_i:=\{v_1,\ldots,v_i\}$.
+Set~$c_i:=|\partial S_i|$ for~$0\leqslant i\leqslant n$.
+\emph{Cutwidth} $\cutw(G)$ minimizes $\max_i c_i$ over all orders.
+\emph{\textsc{Minimum Linear Arrangement}} minimizes $\sum_{i=1}^{n-1}c_i$, and \emph{\textsc{Minimum Bisection}} minimizes~$c_{\lfloor n/2\rfloor}$.
+
+\paragraph{Branch decompositions.}
+A~\emph{branch decomposition} of a~finite set is an unrooted subcubic tree whose leaves are in bijection with the elements of the set.
+Each tree edge partitions the set into two sides.
+For a~given cut function, the \emph{width} of the decomposition is its maximum value over the tree edges.
+Minimizing this width over all such trees gives a~parameter determined by the leaf set and cut function.
+\emph{Branchwidth} $\bw(G)$ uses leaf set~$E(G)$ and counts the vertices incident with an edge on each side of the cut.
+A~\emph{carving decomposition} uses leaf set~$V(G)$ and counts the edges crossing the cut.
+The minimum width of such a~decomposition is the \emph{carving-width}.
+
+Rank-width, boolean-width, mim-width, and sim-width also use leaf set~$V(G)$.
+Across a~cut $(S,\setcomplement{S})$, \emph{rank-width} takes the rank over $\mathbb F_2$ of the adjacency matrix with rows~$S$ and columns~$\setcomplement{S}$.
+\emph{Boolean-width} takes the base-$2$ logarithm of the number of distinct sets $\bigcup_{x\in X}(N(x)\cap\setcomplement{S})$ for~$X\subseteq S$.
+An \emph{induced matching} is a~matching whose endpoints span no other edges.
+\emph{Mim-width} takes the maximum size of an induced matching in the bipartite graph of crossing edges.
+For \emph{sim-width}, the chosen crossing edges must form an induced matching in the whole graph.
+The \emph{linear} versions of rank-width, boolean-width, mim-width, and sim-width minimize the maximum of the same cut measure over the prefixes of a~vertex order.
+\emph{Clique-width} is the fewest labels needed to build~$G$ by creating labeled vertices, taking disjoint unions, adding every edge between two distinct label classes, and relabeling a~class.
+For \emph{linear clique-width}, each disjoint union adds a~single vertex to the graph built so far.
+
+\section{The \textsc{Sparsest Cut} instances}\label{sec:cut-instances}
+
+The balanced cut and the lower bound on cut values below come from the reduction to \textsc{Uniform Sparsest Cut}~\cite[Sections~8.2--8.4]{openai}.
+We reweight the graph to bound its total edge weight in terms of~$h$ alone, as needed for the Cartesian power in~\cref{lem:power}.
+
+\begin{lemma}\label{lem:base}
+For each fixed integer~$h\geqslant1$, a~polynomial-time reduction maps each $3$-CNF formula to a~graph~$J$ on~$\nu\geqslant2$ vertices with unit demands and nonnegative rational edge weights.
+The total edge weight is bounded by a~constant~$W$ depending only on~$h$.
+\begin{itemize}
+  \item If the formula is satisfiable, $J$ has a~cut of weight at~most~$1$ with at~least~$\eta\nu$ vertices on each side, where~$\eta:=1/40000$.
+  \item If the formula is unsatisfiable, $\val(S)\geqslant h/\nu^2$ for every~$\varnothing\ne S\subsetneq V(J)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+We use the reduction from $3$-CNF satisfiability to \textsc{Uniform Sparsest Cut} in~\cite[Theorem~1.1]{openai} and follow the notation of its proof.
+Choosing the approximation factor~$22h$ in Section~8 of that proof gives~$\kappa>22h$ depending only on~$h$.
+The resulting graph comes with a~partition of its vertices and one designated \emph{representative} in each part.
+Keep only the edges between different parts and divide their weights by~$22$.
+All retained edges join representatives, and their total weight is bounded in terms of~$h$~\cite[Proposition~7.1, Lemma~8.1 and~(126)]{openai}.
+Only retained edges can cross a~cut whose sides are unions of parts.
+In the satisfiable case, one such cut has weight at~most~$1$ and at~least~$\eta\nu$ vertices on each side~\cite[Section~8.3]{openai}.
+In the unsatisfiable case, every union~$U$ of parts satisfies $w(\partial U)\geqslant h|U|(\nu-|U|)/\nu^2$~\cite[Section~8.4]{openai}.
+
+To obtain~$J$, join each vertex other than a~representative to the representative of its part by an edge of weight~$h/\nu$.
+These edges have total weight at~most~$h$, and none crosses the balanced cut.
+In the unsatisfiable case, fix~$S\subseteq V(J)$ and start with the union of the parts whose representatives lie in~$S$.
+Move the vertices that must change sides, one at a~time, to obtain~$S$.
+Each move adds exactly one crossing edge of weight~$h/\nu$ and can separate at~most~$\nu-1$ new vertex pairs.
+The required lower bound on the cut weight thus increases by at~most~$h(\nu-1)/\nu^2\leqslant h/\nu$, so it holds after each move.
+\end{proof}
+
+\section{A~hierarchy of cuts in a~Cartesian power}
+
+Let~$T$ be a~\emph{rooted binary tree} with leaf set~$V(G)$, in which every internal node has two children.
+Write~$L(u)$ for the \emph{leaf set} of the subtree rooted at~$u$.
+For an internal node~$u$ with children~$v$ and~$w$, let~$E_u$ consist of the edges with one end in~$L(v)$ and the other in~$L(w)$.
+Each edge belongs to exactly one such set, at the least common ancestor of its endpoints.
+The \emph{branch} to a~leaf~$x$ is the path from the root to~$x$.
+Write~$B_T(x)$ for the nodes on this path other than~$x$.
+
+\begin{lemma}\label{lem:power}
+Let~$J$ be the graph of \cref{lem:base} for fixed~$h$, and set~$\nu:=|V(J)|$.
+In the satisfiable case the cut given there has at~least~$\eta\nu$ vertices on each side, where~$\eta:=1/40000$.
+One can construct in polynomial time a~loopless multigraph~$M$ on~$n\geqslant h$ vertices.
+Set~$s:=n^2$ and~$\beta:=1/\eta+2$.
+In the satisfiable case there is a~rooted binary tree~$T$ with leaf set~$V(M)$ such that \begin{equation}\label{eq:branch} \sum_{u\in B_T(x)} |E_u|\leqslant \beta s \qquad\text{for every }x\in V(M). \end{equation}
+In the unsatisfiable case, every~$S\subseteq V(M)$ satisfies $|\partial S|\geqslant h|S|(n-|S|)$.
+\end{lemma}
+
+\begin{proof}
+We construct~$M$ by rounding the edge weights of a~Cartesian power of~$J$.
+Set~$q:=1-\eta$.
+Choose an integer~$d\geqslant1$ with $2^d\geqslant h$ and~$dWq^{d-1}\leqslant1$, where~$W$ is the bound on the total edge weight in \cref{lem:base}.
+Since~$q<1$, such a~$d$ exists and depends only on~$h$.
+In the Cartesian power~$J^{\square d}$, an edge changing one coordinate along~$e\in E(J)$ has weight~$w(e)/\nu^{d-1}$.
+The number of vertices is~$n:=\nu^d$, which is at~least~$h$ since~$\nu\geqslant2$.
+
+In the satisfiable case, we construct~$T$ from the root down, as in \cref{fig:coordinate-splits}.
+Let~$S_\ast\subset V(J)$ be one side of the balanced cut from \cref{lem:base}.
+The leaf set at the root is~$V(J)^d$, the set of all tuples~$x=(x_1,\ldots,x_d)$.
+At each node~$u$ of depth~$j<d$, create two children with leaf sets \[ \{x\in L(u) : x_{j+1}\in S_\ast\} \qquad\text{and}\qquad \{x\in L(u) : x_{j+1}\notin S_\ast\}. \]
+In~$L(u)$, each of the first~$j$ coordinates ranges over a~prescribed side of the cut, and the remaining coordinates range over~$V(J)$.
+Each side has at~most~$q\nu$ vertices, so $|L(u)|\leqslant(q\nu)^j\nu^{d-j}=nq^j$.
+Group the tuples in~$L(u)$ that agree outside coordinate~$j+1$.
+Each group has one tuple for each of the~$\nu$ values of~$x_{j+1}$, so there are $|L(u)|/\nu$ groups, each inducing a~copy of~$J$.
+The edges joining the leaf sets of the two children of~$u$ change only coordinate~$j+1$ and form one copy of $\partial_J S_\ast$ in each group.
+Thus \[ w(E_u)=\frac{|L(u)|}{\nu}\,\frac{w(\partial_J S_\ast)}{\nu^{d-1}} =\frac{|L(u)|}{n}w(\partial_J S_\ast)\leqslant q^j. \]
+
+\begin{figure}[htbp]
+\centering
+\input{figures/coordinate-splits}
+\caption{In the Cartesian cube of the path~\mbox{$1$--$2$--$3$--$4$}, circled numbers count edges between child leaf sets.
+Each edge weighs~$1/16$, so the branch to~$x$ has total weight~$35/16$.}
+\label{fig:coordinate-splits}
+\end{figure}
+
+At a~node~$u$ of depth~$d$, all coordinates are restricted.
+For each coordinate, at~most $(q\nu)^{d-1}$ choices of the other entries occur in~$L(u)$.
+Each choice gives a~copy of~$J$ of weight at~most~$W/\nu^{d-1}$, so the edges inside~$L(u)$ have total weight at~most~$dWq^{d-1}$.
+Continue splitting each such set in two until each leaf represents a~single tuple.
+Each edge inside~$L(u)$ is counted only at the split separating its endpoints.
+The weight counted along any branch is therefore at~most $\sum_{j=0}^{d-1}q^j+dWq^{d-1}\leqslant 1/\eta+1$.
+
+In the unsatisfiable case, fix~$S\subseteq V(J)^d$.
+For each copy~$Q$ of~$J$ obtained by fixing all but one coordinate, set~$t_Q:=|S\cap V(Q)|$.
+The cut in~$Q$ separates~$t_Q(\nu-t_Q)$ pairs, so its weight before scaling is at~least~$h\,t_Q(\nu-t_Q)/\nu^2$ by \cref{lem:base}.
+Each edge of~$J^{\square d}$ belongs to exactly one such copy.
+Scaling by $1/\nu^{d-1}$ and summing gives \[ w(\partial S)\geqslant \frac{h}{\nu^{d+1}}\sum_Q t_Q(\nu-t_Q). \]
+To lower-bound this sum, take arbitrary~$x,y\in V(J)^d$ and set \[ z_i:=(y_1,\ldots,y_i,x_{i+1},\ldots,x_d) \qquad(0\leqslant i\leqslant d). \]
+Count the triples~$(x,y,i)$ with~$1\leqslant i\leqslant d$,~$z_{i-1}\in S$, and~$z_i\notin S$.
+The common entries outside coordinate~$i$ determine the copy~$Q$ containing~$z_{i-1}$ and~$z_i$.
+In~$Q$ there are~$t_Q$ choices for~$z_{i-1}$ and~$\nu-t_Q$ for~$z_i$.
+Only the first~$i-1$ entries of~$x$ and the last~$d-i$ entries of~$y$ then remain free, so the copy contributes exactly~$\nu^{d-1}t_Q(\nu-t_Q)$ triples (see~\cref{fig:coordinate-changes}).
+
+Each pair~$(x,y)\in S\times\setcomplement{S}$ contributes at its first step out of~$S$, since~$z_0=x\in S$ and~$z_d=y\notin S$.
+Thus~$\nu^{d-1}\sum_Q t_Q(\nu-t_Q)\geqslant |S|(n-|S|)$.
+Substituting this bound in the inequality for~$w(\partial S)$ and using~$n=\nu^d$ gives \[ w(\partial S)\geqslant \frac{h}{\nu^{d+1}}\frac{|S|(n-|S|)}{\nu^{d-1}} = h\,\frac{|S|(n-|S|)}{n^2}. \]
+For a~cut~$U\times V(J)^{d-1}$, the fraction of tuples on this side is~$|U|/\nu$, and the~$\nu^{d-1}$ copies of~$\partial_J U$ together have exactly the weight of the original cut.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/coordinate-changes}
+\caption{Filled dots form~$S$ in the Cartesian square of the path~\mbox{$1$--$2$--$3$}.
+Setting the first coordinate to~$3$ brings all~$3$ starts to~$(3,1)$, so each exit in~$Q$ is counted~$3$ times.}
+\label{fig:coordinate-changes}
+\end{figure}
+
+Set~$V(M):=V(J)^d$.
+If two distinct tuples are joined in~$J^{\square d}$ by edges of total weight~$b$, join them in~$M$ by $\lceil sb\rceil$ parallel edges.
+Every cut now has size at~least~$s$ times its weight in the product.
+Rounding adds less than $1$ per pair, hence less than~$s$ in total.
+This proves \cref{eq:branch}.
+The product has total edge weight at~most~$dW$, so~$M$ has at~most~$s(dW+1)$ edges.
+\end{proof}
+
+\section{Cubic bipartite graphs}
+
+We replace each vertex of~$M$ by a~copy of the same bipartite graph, with two vertices of degree~$2$ reserved for each incident edge.
+Equal copy sizes ensure that a~union of copies contains the same fraction of vertices as its index set in~$M$.
+
+\begin{lemma}\label{lem:expander}
+There are a~positive integer~$c$ and a~constant~$\gamma>0$ such that for each integer~$b\geqslant1$ one can construct in time polynomial in~$b$ a~simple bipartite graph~$F$ of order at~most~$cb$ and edge expansion at~least~$\gamma$.
+Its vertices have degree $2$ or $3$.
+The vertices of degree~$2$ induce a~disjoint union of at~least~$b+2$ edges.
+\end{lemma}
+
+\begin{proof}
+Take a~cubic bipartite expander~$D$ on~$O(b)$ vertices with at~least~$b+2$ edges and edge expansion at~least an absolute~$\gamma_0>0$.
+For a~deterministic construction, take the bipartite double cover of a~cubic graph from Alon~\cite[Theorem~1.3]{alon} with all nontrivial eigenvalues of absolute value at~most some fixed~$\lambda<3$.
+The double cover has the eigenvalues of the original graph and their negatives, so its second largest eigenvalue is at~most~$\lambda$.
+Replace each edge of~$D$ by a~path of length~$3$.
+Bipartiteness is preserved, and the vertices of degree~$2$ induce precisely the middle edges of these paths.
+Set~$m:=|V(D)|$.
+The resulting graph has $4m$ vertices.
+
+To check expansion, fix~$U\subseteq V(F)$ and group each original vertex with its three new neighbors.
+Set~$t:=|\partial_F U|$ and~$U_0:=U\cap V(D)$.
+The paths for distinct edges are edge-disjoint, so $|\partial_D U_0|\leqslant t$.
+At~most~$t$ groups meet both sides of~$U$, since the groups are connected and disjoint.
+It follows that \[ \min\{|U|,|V(F)\setminus U|\} \leqslant 4\min\{|U_0|,m-|U_0|\}+4t \leqslant 4(1+\gamma_0^{-1})t .\qedhere \]
+\end{proof}
+
+\begin{proposition}\label{prop:gap}
+There exist constants~$C\in\mathbb N$ and~$\delta>0$ such that, for each fixed integer~$h\geqslant1$, the reduction produces a~simple cubic bipartite graph~$G$ with the following properties.
+Let~$s$ be as in \cref{lem:power}.
+In the satisfiable case there is a~rooted binary tree~$T$ with leaf set~$V(G)$ such that \[ \sum_{u\in B_T(x)} |E_u|\leqslant Cs \qquad\text{for every }x\in V(G). \]
+In the unsatisfiable case, every~$S\subseteq V(G)$ satisfies \[ |\partial S|\geqslant \delta hs\,p(1-p),\qquad p:=|S|/|V(G)|. \]
+\end{proposition}
+
+\begin{proof}
+Apply \cref{lem:expander} with~$b:=\max\{s,\Delta(M)\}$ and set~$\ell:=|V(F)|$.
+Replace each vertex~$x$ of~$M$ by a~copy~$F_x$ of~$F$, using the same left and right sides of the bipartition in every copy.
+For each edge incident with~$x$, reserve a~distinct pair of adjacent vertices of degree~$2$ in~$F_x$.
+For an edge~$xy$ of~$M$, join the left vertex of its pair in~$F_x$ to the right vertex of its pair in~$F_y$, and the right vertex in~$F_x$ to the left vertex in~$F_y$.
+This also handles parallel edges.
+Each~$F_x$ has at~least~$b+2$ pairs.
+The edges incident with~$x$ use at~most~$b$ of them, leaving at~least~$2$ unused.
+Order the unused pairs cyclically and join the left vertex of each pair to the right vertex of the next.
+Each such edge is new because its endpoints lie on distinct edges of the induced matching in~$F_x$.
+This gives a~simple cubic bipartite graph on~$n\ell$ vertices in polynomial time.
+
+In the satisfiable case every edge incident with~$x$ is counted on the branch~$B_T(x)$ in~\cref{eq:branch}.
+Thus~$\Delta(M)\leqslant\beta s$ and~$\ell\leqslant c\beta s$.
+Replace each leaf~$x$ by a~rooted binary tree with leaf set~$V(F_x)$.
+Each original split counts two edges for each edge it counted in~$M$.
+A~branch inside the tree for~$F_x$ counts at~most $3\ell/2$ further edges, all internal to the copy.
+Thus~$C:=\beta(2+2c)$ suffices.
+
+In the unsatisfiable case, round a~set~$S\subseteq V(G)$ to whole copies by majority, breaking ties arbitrarily.
+Let~$R\subseteq V(M)$ index the copies included, and let~$j$ be the number of vertices that change sides.
+Set~$z:=|R|/n$ and~$t:=|\partial_G S|$.
+\cref{lem:expander} gives~$j\leqslant t/\gamma$.
+Each changed vertex is incident with at~most one edge between copies.
+In the rounded cut there are exactly $2|\partial_M R|$ such edges, so \[ sh\,z(1-z)\leqslant |\partial_M R|\leqslant (t+j)/2 . \]
+Also $|p-z|\leqslant j/(n\ell)$.
+Since~$n\geqslant h$ and~$\ell\geqslant b\geqslant s$, we have~$sh|p-z|\leqslant j$.
+Using $|p(1-p)-z(1-z)|=|p-z||1-p-z|\leqslant |p-z|$ gives \[ sh\,p(1-p)\leqslant sh\,z(1-z)+j\leqslant t+2j \leqslant (1+2/\gamma)t . \]
+This proves the claim with~$\delta:=(1+2/\gamma)^{-1}$.
+\end{proof}
+
+\section{From cuts to width}\label{sec:decompositions}
+
+In the satisfiable case, reading the leaves of the tree in~\cref{prop:gap} from left to right bounds cutwidth, and recursively deleting endpoints of edges joining the two child leaf sets bounds treedepth.
+For the converse, every tree decomposition has a~bag meeting every edge crossing some cut with at~least~$|V(G)|/3$ vertices on each side.
+In the unsatisfiable case~$\Omega(hs)$ edges cross this cut, so the bag contains $\Omega(hs)$ vertices because~$G$ is cubic.
+
+\begin{proof}[Proof of \cref{thm:main}]
+Set~$k:=Cs+1$, with~$h$ to be chosen in terms of~$r$.
+In the satisfiable case order the leaves of the tree in \cref{prop:gap} from left to right.
+For any proper prefix, let~$x$ be the first leaf outside it (see~\cref{fig:prefix-cut}).
+The least common ancestor of the ends of each crossing edge lies on the path to~$x$, since the leaves below any node are consecutive.
+The cutwidth of this order is therefore at~most~$k-1$.
+
+For treedepth, construct an elimination forest recursively.
+At each internal node~$u$, select one endpoint of each remaining edge in~$E_u$.
+Arrange the distinct selected vertices in a~chain and delete them.
+Recurse on the remaining vertices below each child and attach the resulting forests below the chain.
+If the chain is empty, take their disjoint union.
+At a~leaf at~most one vertex remains.
+On any branch of the resulting forest, the splits lie on one branch of the original tree.
+Each split~$u$ adds at~most $|E_u|$ vertices, so the height is at~most~$k$.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/prefix-cut}
+\caption{The arcs are the edges of~$G$.
+The three leaving the prefix~$\{1,\ldots,5\}$ label the least common ancestors of their endpoints on the branch to~$x=6$.
+Selecting endpoint~$2$ of edge~\mbox{$2$--$8$} gives the root of the elimination tree at right.}
+\label{fig:prefix-cut}
+\end{figure}
+
+For the converse, set~$v:=|V(G)|$ and take a~tree decomposition of width $\tw(G)$.
+It has a~bag~$B$ such that every component of~$G-B$ has at~most~$v/2$ vertices.
+To see this, assign each vertex to a~bag containing it and take a~centroid of the resulting weighted tree.
+The components of~$G-B$, together with the singletons in~$B$, partition~$V(G)$ into parts of size at~most~$v/2$.
+If one part has at~least~$v/3$ vertices, take it as~$S$.
+Otherwise form~$S$ by adding parts until $|S|\geqslant v/3$.
+In either case~$v/3\leqslant |S|\leqslant 2v/3$.
+Every edge of $\partial S$ meets~$B$.
+In the unsatisfiable case \cref{prop:gap} gives \[ 3(\tw(G)+1)\geqslant 3|B|\geqslant \tfrac29 \delta hs . \]
+Since~$k\leqslant(C+1)s$, choosing $2\delta h/27>r(C+1)+1$ proves \cref{thm:main}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:layouts}]
+For branchwidth the gap follows from the inequalities of Robertson and Seymour~\cite{rs}, \[ \bw(G)\leqslant\tw(G)+1 \leqslant\max\{2,\lfloor 3\bw(G)/2\rfloor\}. \]
+For carving-width in the satisfiable case, take the tree of \cref{prop:gap}.
+For each nonroot node~$u$, every edge of $\partial L(u)$ is counted at a~strict ancestor of~$u$.
+Suppressing the root therefore gives a~carving decomposition of width at~most~$Cs$.
+In any carving decomposition, take a~centroid for the unit weights on the leaves.
+Its largest branch contains between $1/3$ and $1/2$ of the leaves, so the width in the unsatisfiable case is at~least $2\delta hs/9$.
+
+Set~$v:=|V(G)|$, which is even.
+The middle cut of the order from the proof of \cref{thm:main} is a~bisection of cost at~most~$Cs$.
+Every bisection in the unsatisfiable case costs at~least~$\delta hs/4$.
+The sum of the prefix cut sizes equals the sum of the edge lengths, since an edge of length~$j$ crosses exactly~$j$ prefixes.
+In the satisfiable case this sum is at~most $(v-1)Cs$.
+In the unsatisfiable case every order has sum at~least \[ \delta hs\sum_{i=1}^{v-1}\frac{i}{v}\left(1-\frac{i}{v}\right) =\delta hs\,\frac{v^2-1}{6v}. \]
+
+In a~subcubic graph a~cut of size~$t$ contains a~matching of size at~least~$t/24$ induced in the whole graph.
+Indeed, after selecting~$xy$, discard cut edges incident with a~vertex in~$N[x]\cup N[y]$.
+At~most $24$ edges are discarded per choice.
+An induced matching of size~$j$ gives an identity submatrix of order~$j$ and at~least $2^j$ distinct unions of neighborhoods.
+Every one of the four cut measures for rank-width, boolean-width, mim-width, and sim-width is therefore between~$t/24$ and~$t$.
+The carving-width bounds above give a~gap for all four widths.
+For their linear variants, at~most~$Cs$ edges leave any prefix of the order in the satisfiable case, while at~least~$\delta hs/4$ edges leave the middle prefix of every order in the unsatisfiable case.
+
+Both clique-width and linear clique-width are at~least rank-width~\cite{os}.
+In the satisfiable case, process vertices in the order of cutwidth at~most~$Cs$.
+Give each earlier vertex with a~later neighbor its own label, and use a~common label for all finished vertices.
+With one extra label for the incoming vertex this gives a~linear clique-width expression using at~most~$Cs+2$ labels.
+Choosing~$h$ sufficiently large makes each of the gaps larger than~$r$.
+\end{proof}
+
+\renewcommand{\bibfont}{\raggedright}
+\bibliographystyle{abbrvnat}
+\bibliography{main}
+\end{document}

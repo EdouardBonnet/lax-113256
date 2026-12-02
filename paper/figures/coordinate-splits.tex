@@ -1,0 +1,26 @@
+\begin{tikzpicture}[tuple diagram]
+  \begin{scope}
+    \node[figure heading] at (0,.65) {First $3$ splits by $S_\ast:=\{1,2\}$};
+    \drawthreeleveltree{split}{7.2}{1.02}
+    \marktreebranch{split}{0}{1}{3}
+    \foreach \level/\index/\countedges in {0/0/16,1/0/8,2/1/4}
+      \node[tree number] at (split-\level-\index) {$\countedges$};
+    \path (split-0-0) -- node[pos=.53,above left,inner sep=1pt] {$x_1\in S_\ast$} (split-1-0);
+    \path (split-0-0) -- node[pos=.54,above right,inner sep=1pt] {$x_1\in\setcomplement{S_\ast}$} (split-1-1);
+    \path (split-1-0) -- node[pos=.46,right=4pt,inner sep=0pt] {$x_2\in\setcomplement{S_\ast}$} (split-2-1);
+    \path (split-2-1) -- node[pos=.40,right=3pt,inner sep=0pt] {$x_3\in\setcomplement{S_\ast}$} (split-3-3);
+    \node[below=2pt] at (split-3-3) {$u$};
+  \end{scope}
+
+  \begin{scope}[xshift=7.8cm]
+    \node[figure heading] at (0,.65) {Refine the $8$ tuples below $u$};
+    \drawthreeleveltree{refine}{7.2}{1.02}
+    \marktreebranch{refine}{1}{2}{5}
+    \foreach \level/\index/\countedges in {0/0/4,1/1/2,2/2/1}
+      \node[tree number] at (refine-\level-\index) {$\countedges$};
+    \path (refine-0-0) -- node[pos=.55,above right,inner sep=1pt] {$x_1=2$} (refine-1-1);
+    \path (refine-1-1) -- node[pos=.48,left=4pt,inner sep=0pt] {$x_2=3$} (refine-2-2);
+    \path (refine-2-2) -- node[pos=.45,right=3pt,inner sep=0pt] {$x_3=4$} (refine-3-5);
+    \node[below=2pt] at (refine-3-5) {$x=(2,3,4)$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,53 @@
+name = "Lax113256"
+defaultTargets = ["Lax113256"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+
+[[require]]
+name = "Lax641446"
+path = "../../uniform-sparsest-cut-hardness/concepts"
+
+[[require]]
+name = "Lax183560"
+git = "https://github.com/hendrikmolter/graph-parameters-functional-relations"
+rev = "fe4b2defb8288843d39df8ce62f07f9f147426a8"
+subDir = "submissions/lax-183560/concepts"
+
+[[require]]
+name = "Lax228581"
+git = "https://github.com/lax-archive/lax-submissions"
+rev = "1e200ffac8b69e63b802f0aaf1dfee79561ca39a"
+subDir = "twin-width-treewidth-separation-v433/concepts"
+
+[[require]]
+name = "Lax920634"
+git = "https://github.com/EdouardBonnet/lax-920634"
+rev = "4e1ce662f8ff75f2fa86d3a3973c871d3068c4c0"
+subDir = "concepts"
+
+[[require]]
+name = "Lax528502"
+git = "https://github.com/EdouardBonnet/bounded-mim-width"
+rev = "250f57ff8df9bbcb6f650ad04d2192ec9dcaa8a4"
+subDir = "concepts"
+
+[[require]]
+name = "Lax825442"
+git = "https://github.com/hendrikmolter/graph-parameters-functional-relations"
+rev = "545582a09fbfae67233de5d1d7e7385bb3c5fa2a"
+subDir = "concepts"
+
+[[require]]
+name = "Lax271696"
+git = "https://github.com/lax-archive/lax-submissions"
+rev = "0503df0eaf4e41104b9a3aa31e3e028b5adf7a0e"
+subDir = "ram-linear-time/concepts"
+
+[[lean_lib]]
+name = "Lax113256"
