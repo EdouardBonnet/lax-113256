@@ -42,7 +42,7 @@ private theorem prefix_bound {n : ℕ} (w : Weight n)
           Nat.add_le_add (Finset.sum_le_sum fun _ _ => Finset.sum_le_sum_of_subset sub) (ir j)
         _ ≤ _ := by omega
 
-private theorem boundary_eq (G : CubicGraph) (S : Side G.n) : cut G S = boundary (unitWeight G) S := by
+theorem boundary_eq (G : CubicGraph) (S : Side G.n) : cut G S = boundary (unitWeight G) S := by
   classical
   let E := (S ×ˢ (Finset.univ \ S)).filter (fun e => G.graph.Adj e.1 e.2)
   have hE : Lax920634.EdgeExpansion.edgeBoundary G.graph (S : Set _) = (E : Set _) := by

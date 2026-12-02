@@ -6,13 +6,13 @@ namespace Lax113256Proofs.LayoutBounds
 
 open Lax113256.Hierarchies Lax113256.WidthInstances Lax113256.LayoutParameters Lax113256.LayoutBounds
 
-private theorem prefix_card {n : ℕ} {l : List (Fin n)} (order : Order l) (i : ℕ) (hi : i ≤ n) :
+theorem prefix_card {n : ℕ} {l : List (Fin n)} (order : Order l) (i : ℕ) (hi : i ≤ n) :
     (l.take i).toFinset.card = i := by
   have len : l.length = n := by simpa using order.length_eq
   have nd := order.nodup_iff.mpr (List.nodup_finRange n)
   rw [List.toFinset_card_of_nodup (nd.take : (l.take i).Nodup), List.length_take, len, Nat.min_eq_left hi]
 
-private theorem small_prefixes (G : CubicGraph) (b : ℕ) (tree : HasLoad (unitWeight G) b) :
+theorem small_prefixes (G : CubicGraph) (b : ℕ) (tree : HasLoad (unitWeight G) b) :
     ∃ l : List (Fin G.n), Order l ∧ ∀ i : ℕ, cut G (l.take i).toFinset ≤ b := by
   let widths : Set ℕ := {k | ∃ l : List (Fin G.n), Order l ∧ ∀ i : ℕ, cut G (l.take i).toFinset ≤ k}
   have has : widths.Nonempty := by
@@ -21,7 +21,7 @@ private theorem small_prefixes (G : CubicGraph) (b : ℕ) (tree : HasLoad (unitW
   obtain ⟨l,o,p⟩ := Nat.sInf_mem has
   exact ⟨l,o,fun i => (p i).trans (Lax113256.WidthBounds.order_bound G b tree)⟩
 
-private theorem mid_arithmetic {n H D t : ℕ} (hn : 2 ≤ n)
+theorem mid_arithmetic {n H D t : ℕ} (hn : 2 ≤ n)
     (h : H*(n/2)*(n-n/2) ≤ D*n^2*t) : H ≤ 8*D*t := by
   have ha : n ≤ 4*(n/2) := by omega
   have hb : n ≤ 2*(n-n/2) := by omega

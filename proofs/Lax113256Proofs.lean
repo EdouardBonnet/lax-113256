@@ -1,6 +1,9 @@
 import Lax113256Proofs.CartesianPower
+import Lax113256Proofs.Carving
 import Lax113256Proofs.CoordinateSplits
 import Lax113256Proofs.CubicReplacement
+import Lax113256Proofs.CutLayouts
+import Lax113256Proofs.CutMatchings
 import Lax113256Proofs.Cutwidth
 import Lax113256Proofs.LayoutBounds
 import Lax113256Proofs.LayoutHardness

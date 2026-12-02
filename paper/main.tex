@@ -471,9 +471,11 @@ By the choice of~$h$ and since~$s\geqslant1$, we obtain \[ \tw(G)\geqslant \frac
 For branchwidth the gap follows from the inequalities of Robertson and Seymour~\cite{rs}, \[ \bw(G)\leqslant\tw(G)+1 \leqslant\max\{2,\lfloor 3\bw(G)/2\rfloor\}. \]
 For carving-width in the satisfiable case, take the tree of \cref{prop:gap}.
 For each nonroot node~$u$, every edge of $\partial L(u)$ is counted at a~strict ancestor of~$u$.
+% lax begin Lax113256Proofs.Carving.carving
 Suppressing the root therefore gives a~carving decomposition of width at~most~$Cs$.
 In any carving decomposition, take a~centroid for the unit weights on the leaves.
 Its largest branch contains between $1/3$ and $1/2$ of the leaves, so the width in the unsatisfiable case is at~least $2\delta hs/9$.
+% lax end
 
 % lax begin Lax113256.LayoutBounds
 Set~$N:=|V(G)|$, which is even.
@@ -484,11 +486,13 @@ In the satisfiable case this sum is at~most~$(N-1)Cs$.
 In the unsatisfiable case every order has sum at~least \[ \delta hs\sum_{i=1}^{N-1}\frac{i}{N}\left(1-\frac{i}{N}\right) =\delta hs\,\frac{N^2-1}{6N}. \]
 % lax end
 
+% lax begin Lax113256Proofs.CutLayouts.rank_and_matchings
 In a~subcubic graph a~cut of size~$t$ contains a~matching of size at~least~$t/24$ induced in the whole graph.
 Indeed, after selecting~$xy$, discard cut edges incident with a~vertex in~$N[x]\cup N[y]$.
 At~most $24$ edges are discarded per choice.
 An induced matching of size~$j$ gives an identity submatrix of order~$j$ and at~least $2^j$ distinct unions of neighborhoods.
 Every one of the four cut measures for rank-width, boolean-width, mim-width, and sim-width is therefore between~$t/24$ and~$t$.
+% lax end
 The carving-width bounds above give a~gap for all four widths.
 For their linear variants, at~most~$Cs$ edges leave any prefix of the order in the satisfiable case, while at~least~$\delta hs/4$ edges leave the middle prefix of every order in the unsatisfiable case.
 
