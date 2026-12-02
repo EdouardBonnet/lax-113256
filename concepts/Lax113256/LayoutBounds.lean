@@ -32,8 +32,10 @@ axiom carving : Estimates .carvingWidth
 axiom middle_cut : Estimates .minimumBisection
 axiom sum_of_cuts : Estimates .minimumLinearArrangement
 
-/-- The edge branch decomposition and the two clique-width expression comparisons. -/
-axiom edge_and_label_widths : Estimates .branchwidth ∧ Estimates .cliqueWidth ∧ Estimates .linearCliqueWidth
+axiom edge_branchwidth : Estimates .branchwidth
+
+/-- The ordinary and linear clique-width expression comparisons. -/
+axiom label_widths : Estimates .cliqueWidth ∧ Estimates .linearCliqueWidth
 
 /-- The decomposition and label comparisons for the other 12 objectives. -/
 axiom decomposition_widths (P : Parameter) (hb : P ≠ .minimumBisection)

@@ -180,7 +180,8 @@ theorem decomposition_widths (P : Parameter) (hb : P ≠ .minimumBisection)
     (ha : P ≠ .minimumLinearArrangement) : Estimates P := by
   obtain ⟨rank,linearRank,mim,linearMim,sim,linearSim⟩ := Lax113256.LayoutBounds.rank_and_matchings
   obtain ⟨boolean,linearBoolean⟩ := Lax113256.LayoutBounds.boolean_widths
-  obtain ⟨branch,clique,linearClique⟩ := Lax113256.LayoutBounds.edge_and_label_widths
+  have branch := Lax113256.LayoutBounds.edge_branchwidth
+  obtain ⟨clique,linearClique⟩ := Lax113256.LayoutBounds.label_widths
   have carving := Lax113256.LayoutBounds.carving
   cases P <;> first | assumption | contradiction
 
