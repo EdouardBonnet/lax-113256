@@ -37,4 +37,12 @@ structure Multigraph where
 def Multigraph.bits (M : Multigraph) : BitString := encodeNat M.n ++
   (List.finRange M.n).flatMap (fun i => (List.finRange M.n).flatMap (fun j => encodeNat (M.multiplicity i j)))
 
+/-- The sum of the multiplicities over unordered vertex pairs. -/
+def Multigraph.edgeCount (M : Multigraph) : ℚ :=
+  (∑ x, ∑ y, (M.multiplicity x y : ℚ)) / 2
+
+/-- A uniform bound on the number of incidences that must be wired explicitly. -/
+def Multigraph.BoundedEdges {α : Type} (M : α → Multigraph) : Prop :=
+  ∃ B : ℕ, ∀ x, (M x).edgeCount ≤ (B : ℚ) * ((M x).n : ℚ)^2
+
 end Lax113256.Hierarchies

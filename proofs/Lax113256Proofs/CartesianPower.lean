@@ -15,13 +15,20 @@ Use the numbered rounded power and its hierarchy. For an arbitrary cut, apply pr
 -/
 theorem reduction (h : ℕ) (_hh : 0 < h) (W : ℚ) (J : Formula → Graph)
     (time : Polytime encodeFormula encodeGraph J) (weight : ∀ F, totalWeight (J F) ≤ W) :
-  ∃ M : Formula → Multigraph, Polytime encodeFormula Multigraph.bits M ∧ ∀ F,
+  ∃ M : Formula → Multigraph, Polytime encodeFormula Multigraph.bits M ∧ Multigraph.BoundedEdges M ∧ ∀ F,
     h ≤ (M F).n ∧
     (Lax641446.ReweightedInstances.Yes (J F) → HasLoad (M F).multiplicity (40002 * (M F).n^2)) ∧
     (Lax641446.ReweightedInstances.No h (J F) → Lax113256.CartesianPower.Expands h (M F)) := by
   obtain ⟨d,hd,big,box⟩ := Lax113256.RoundedPower.dimension h W
   obtain ⟨M,compute,make⟩ := Lax113256.RoundedPower.construct d hd J time
-  refine ⟨M,compute,?_⟩
+  refine ⟨M,compute,⟨⌈(d : ℚ)*W+1⌉₊,?_⟩,?_⟩
+  · intro F
+    obtain ⟨e,edges⟩ := make F
+    have bound := Lax113256.RoundedPower.edge_count (J F) d (M F) e edges
+    rw [mul_comm (↑⌈(d : ℚ)*W+1⌉₊ : ℚ)]
+    exact bound.trans (mul_le_mul_of_nonneg_left
+      ((add_le_add_right (mul_le_mul_of_nonneg_left (weight F) (Nat.cast_nonneg d)) 1).trans
+        (Nat.le_ceil _)) (sq_nonneg _))
   intro F
   obtain ⟨e,edges⟩ := make F
   have size : (J F).n^d = (M F).n := by

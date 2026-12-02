@@ -6,12 +6,11 @@ The sibling submission `lax-641446` owns Lemma 3, including the balance and boun
 
 ## Proof status
 
-The product soundness proof counts separated ordered pairs by fibers and transfers the bound through rounding to integer multiplicities. The positive-case calculation sums the geometric series and the rounding error. For the cubic graph, majority rounding transfers expansion, and the sibling-cut hierarchy gives explicit cutwidth and treedepth witnesses. The negative treewidth bound uses the archive’s checked subcubic expansion theorem. The middle-cut and sum-of-prefix-cuts bounds give the bisection and arrangement estimates. [Treewidth input](https://github.com/EdouardBonnet/lax-920634/blob/4e1ce662f8ff75f2fa86d3a3973c871d3068c4c0/concepts/Lax920634/ExpansionTreewidth.lean)
+The product soundness proof counts separated ordered pairs by fibers and transfers the bound through rounding to integer multiplicities. In the positive case, the Lean proof splits each box by the next coordinate, bounds the weight left inside each terminal box, and charges the ceiling error along a branch to vertex pairs. The product has at most $n^2(dW+1)$ edges, counting multiplicity. This bound passes to the cubic construction. For the cubic graph, majority rounding transfers expansion, and the sibling-cut hierarchy gives explicit cutwidth and treedepth witnesses. The negative treewidth bound uses the archive’s checked subcubic expansion theorem. The middle-cut and sum-of-prefix-cuts bounds give the bisection and arrangement estimates. [Coordinate hierarchy](proofs/Lax113256Proofs/CoordinateSplits.lean) · [Edge count](proofs/Lax113256Proofs/Rounding.lean) · [Treewidth input](https://github.com/EdouardBonnet/lax-920634/blob/4e1ce662f8ff75f2fa86d3a3973c871d3068c4c0/concepts/Lax920634/ExpansionTreewidth.lean)
 
 Theorem 1 has the following open dependencies in addition to the upstream score-test and rational-compilation construction.
 
 - `RoundedPower.construct` supplies the polynomial-time numbered Cartesian power with the specified multiplicities.
-- `RoundedPower.coordinate_splits` constructs the positive-case hierarchy with the per-coordinate and terminal-box weight estimates.
 - `PortExpanders.family` supplies the polynomial family of bipartite expanders with paired degree-2 ports from Lemma 5.
 - `CubicAssembly.construct` implements the port wiring, the lifted positive hierarchy, and the local counts on edges and moved vertices used in Proposition 6.
 

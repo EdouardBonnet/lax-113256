@@ -1,4 +1,5 @@
 import Lax113256Proofs.CartesianPower
+import Lax113256Proofs.CoordinateSplits
 import Lax113256Proofs.CubicReplacement
 import Lax113256Proofs.Cutwidth
 import Lax113256Proofs.LayoutBounds

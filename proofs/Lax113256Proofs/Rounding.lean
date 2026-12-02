@@ -1,4 +1,5 @@
 import Lax113256.RoundedPower
+import Lax113256Proofs.PowerCuts
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Tactic
 
@@ -6,6 +7,69 @@ namespace Lax113256Proofs.Rounding
 
 open Lax641446.FiniteCuts Lax113256.RoundedPower Lax113256.Hierarchies Lax113256.PowerCuts
 open Filter
+
+theorem raw_nonnegative (J : Graph) (d : ℕ) (x y : Tuple J.n d) : 0 ≤ rawEdge J d x y := by
+  induction d with
+  | zero => exact le_rfl
+  | succ d ih =>
+    obtain ⟨i,x⟩ := x
+    obtain ⟨j,y⟩ := y
+    simp only [rawEdge]
+    exact add_nonneg (by split <;> first | exact J.nonnegative _ _ | exact le_rfl)
+      (by split <;> first | exact ih _ _ | exact le_rfl)
+
+private theorem total_raw (J : Graph) (d : ℕ) :
+    (J.n : ℚ) * (∑ x, ∑ y, rawEdge J d x y) =
+      d * (J.n : ℚ)^d * (2 * Lax641446.Clusters.totalWeight J) := by
+  classical
+  induction d with
+  | zero => simp [rawEdge]
+  | succ d ih =>
+    let mass := ∑ x, ∑ y, J.capacity x y
+    let prev := ∑ x, ∑ y, rawEdge J d x y
+    have recur : (∑ x, ∑ y, rawEdge J (d+1) x y) = (J.n : ℚ)^d * mass + J.n * prev := by
+      change (∑ x : Fin J.n × Tuple J.n d, ∑ y : Fin J.n × Tuple J.n d, _) = _
+      simp only [Fintype.sum_prod_type,rawEdge,Finset.sum_add_distrib]
+      congr 1
+      · simp [mass, Lax113256Proofs.PowerCuts.tuple_card, ← Finset.mul_sum]
+      · simp [prev,Finset.sum_ite_irrel]
+    have hmass : mass = 2 * Lax641446.Clusters.totalWeight J := by
+      unfold mass Lax641446.Clusters.totalWeight
+      ring
+    rw [recur,hmass]
+    change (J.n : ℚ)*prev = _ at ih
+    push_cast
+    rw [pow_succ]
+    linear_combination (J.n : ℚ) * ih
+
+/--
+---
+conclusion: Lax113256.RoundedPower.edge_count
+---
+Each coordinate supplies one copy of the base capacity matrix for every choice of the other coordinates. Rounding up adds at most one per ordered pair. Dividing the matrix sum by 2 counts parallel edges with their multiplicities.
+-/
+theorem edge_count (J : Graph) (d : ℕ) (M : Multigraph) (e : Tuple J.n d ≃ Fin M.n)
+    (edges : Numbered J d M e) :
+    M.edgeCount ≤ (M.n : ℚ)^2 * (d * Lax641446.Clusters.totalWeight J + 1) := by
+  classical
+  have order : Fintype.card (Tuple J.n d) = M.n := by simpa using Fintype.card_congr e
+  have size : (J.n : ℚ)^d = M.n := by exact_mod_cast (Lax113256Proofs.PowerCuts.tuple_card _ _).symm.trans order
+  have bound := Finset.sum_le_sum (s := (Finset.univ : Finset (Tuple J.n d))) fun x _ =>
+    Finset.sum_le_sum (s := (Finset.univ : Finset (Tuple J.n d))) fun y _ =>
+      (Nat.ceil_lt_add_one (mul_nonneg (pow_nonneg (Nat.cast_nonneg J.n) (d+1)) (raw_nonnegative J d x y))).le
+  have transport : (∑ x, ∑ y, (M.multiplicity (e x) (e y) : ℚ)) =
+      ∑ u, ∑ v, (M.multiplicity u v : ℚ) :=
+    Fintype.sum_equiv e _ _ fun x => e.sum_comp (fun v => (M.multiplicity (e x) v : ℚ))
+  unfold Numbered at edges
+  simp_rw [← edges] at bound
+  rw [transport] at bound
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ,
+    nsmul_eq_mul, mul_one, order] at bound
+  have total := total_raw J d
+  rw [size] at total
+  rw [pow_succ,size,mul_assoc,total] at bound
+  unfold Multigraph.edgeCount
+  nlinarith only [bound, sq_nonneg (M.n : ℚ)]
 
 /--
 ---

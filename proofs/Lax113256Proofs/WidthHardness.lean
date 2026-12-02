@@ -22,8 +22,8 @@ theorem hardness (r : ℝ) (hr : 1 < r) :
   have hr' : 0 < r := lt_trans zero_lt_one hr
   have hpos : 0 < h := by exact_mod_cast (lt_trans (by positivity : (0:ℝ) < 49*D*(r*(C+1)+1)) margin)
   obtain ⟨W,J,timeJ,base⟩ := Lax641446.ReweightedInstances.reduction h hpos
-  obtain ⟨M,timeM,power⟩ := Lax113256.CartesianPower.reduction h hpos W J timeJ (fun F => (base F).1)
-  obtain ⟨R,timeR,output⟩ := make h hpos M timeM (fun F => (power F).1)
+  obtain ⟨M,timeM,bounded,power⟩ := Lax113256.CartesianPower.reduction h hpos W J timeJ (fun F => (base F).1)
+  obtain ⟨R,timeR,output⟩ := make h hpos M timeM bounded (fun F => (power F).1)
   refine ⟨R,timeR,?_⟩
   intro F
   let s := (M F).n^2

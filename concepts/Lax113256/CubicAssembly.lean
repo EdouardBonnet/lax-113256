@@ -15,7 +15,7 @@ open Lax641446.GapReduction Lax113256.Hierarchies Lax113256.WidthInstances
 
 axiom construct (c A : ℕ) (hc : 0 < c) (hA : 0 < A) (family : PortExpanders.Family c A)
     (h : ℕ) (hh : 0 < h) (M : Formula → Multigraph) (time : Polytime encodeFormula Multigraph.bits M)
-    (size : ∀ F, h ≤ (M F).n) :
+    (bounded : Multigraph.BoundedEdges M) (size : ∀ F, h ≤ (M F).n) :
     ∃ R : Formula → Lax113256.WidthInstances.Instance, Polytime encodeFormula Instance.bits R ∧ ∀ F,
       let s := (M F).n ^ 2
       let C := 40002*(2+2*c)

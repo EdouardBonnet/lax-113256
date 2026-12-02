@@ -33,6 +33,10 @@ axiom construct (d : ℕ) (hd : 0 < d) (J : Formula → Graph)
   ∃ M : Formula → Multigraph, Polytime encodeFormula Multigraph.bits M ∧ ∀ F,
     ∃ e : Tuple (J F).n d ≃ Fin (M F).n, Numbered (J F) d (M F) e
 
+axiom edge_count (J : Graph) (d : ℕ) (M : Multigraph) (e : Tuple J.n d ≃ Fin M.n)
+    (edges : Numbered J d M e) :
+    M.edgeCount ≤ (M.n : ℚ)^2 * (d * totalWeight J + 1)
+
 axiom coordinate_splits (J : Graph) (W : ℚ) (d : ℕ) (hd : 0 < d) (weight : totalWeight J ≤ W)
     (M : Multigraph) (e : Tuple J.n d ≃ Fin M.n) (edges : Numbered J d M e)
     (yes : Lax641446.ReweightedInstances.Yes J) :

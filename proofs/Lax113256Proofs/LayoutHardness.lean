@@ -30,8 +30,8 @@ theorem hardness (P : Parameter) (r : ℝ) (hr : 1 < r) :
   have hpos : 0 < h := by exact_mod_cast lt_trans (by norm_num : (0:ℝ) < 2) big
   have htwo : 2 ≤ h := by exact_mod_cast big.le
   obtain ⟨W,J,timeJ,base⟩ := Lax641446.ReweightedInstances.reduction h hpos
-  obtain ⟨M,timeM,power⟩ := Lax113256.CartesianPower.reduction h hpos W J timeJ (fun F => (base F).1)
-  obtain ⟨R,timeR,output⟩ := make h hpos M timeM (fun F => (power F).1)
+  obtain ⟨M,timeM,bounded,power⟩ := Lax113256.CartesianPower.reduction h hpos W J timeJ (fun F => (base F).1)
+  obtain ⟨R,timeR,output⟩ := make h hpos M timeM bounded (fun F => (power F).1)
   refine ⟨fun F => Lax113256.LayoutThreshold.output P (R F), Lax113256.LayoutThreshold.writer P R timeR,?_⟩
   intro F
   let G := (R F).G

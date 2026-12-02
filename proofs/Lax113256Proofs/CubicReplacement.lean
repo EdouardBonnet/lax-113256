@@ -52,7 +52,7 @@ Use equal-sized vertex gadgets. Each moved vertex changes at most $N$ separated 
 -/
 theorem replacement : ∃ C D : ℕ, 0 < C ∧ 0 < D ∧ ∀ (h : ℕ), 0 < h →
     ∀ M : Formula → Multigraph, Polytime encodeFormula Multigraph.bits M →
-    (∀ F, h ≤ (M F).n) →
+    Multigraph.BoundedEdges M → (∀ F, h ≤ (M F).n) →
     ∃ R : Formula → Lax113256.WidthInstances.Instance, Polytime encodeFormula Instance.bits R ∧ ∀ F,
       let s := (M F).n ^ 2
       (R F).k = C*s + 1 ∧ h*s ≤ (R F).G.n ∧
@@ -60,8 +60,8 @@ theorem replacement : ∃ C D : ℕ, 0 < C ∧ 0 < D ∧ ∀ (h : ℕ), 0 < h �
       (Lax113256.CartesianPower.Expands h (M F) → Expands (R F).G (h*s) D) := by
   obtain ⟨c,A,hc,hA,ports⟩ := Lax113256.PortExpanders.family
   refine ⟨40002*(2+2*c),1+2*A,by positivity,by positivity,?_⟩
-  intro h hh M time size
-  obtain ⟨R,poly,build⟩ := construct c A hc hA ports h hh M time size
+  intro h hh M time bounded size
+  obtain ⟨R,poly,build⟩ := construct c A hc hA ports h hh M time bounded size
   refine ⟨R,poly,?_⟩
   intro F
   obtain ⟨hk,yes,ℓ,hℓ,order,cuts⟩ := build F

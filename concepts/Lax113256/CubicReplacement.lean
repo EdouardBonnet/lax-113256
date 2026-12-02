@@ -15,7 +15,7 @@ open Lax641446.GapReduction Lax113256.Hierarchies Lax113256.WidthInstances
 
 axiom replacement : ∃ C D : ℕ, 0 < C ∧ 0 < D ∧ ∀ (h : ℕ), 0 < h →
     ∀ M : Formula → Multigraph, Polytime encodeFormula Multigraph.bits M →
-    (∀ F, h ≤ (M F).n) →
+    Multigraph.BoundedEdges M → (∀ F, h ≤ (M F).n) →
     ∃ R : Formula → Lax113256.WidthInstances.Instance, Polytime encodeFormula Instance.bits R ∧ ∀ F,
       let s := (M F).n ^ 2
       (R F).k = C*s + 1 ∧ h*s ≤ (R F).G.n ∧

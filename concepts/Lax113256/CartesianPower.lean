@@ -18,7 +18,7 @@ def Expands (h : ℕ) (M : Multigraph) : Prop := ∀ S : Side M.n,
 
 axiom reduction (h : ℕ) (hh : 0 < h) (W : ℚ) (J : Formula → Graph)
     (time : Polytime encodeFormula encodeGraph J) (weight : ∀ F, totalWeight (J F) ≤ W) :
-  ∃ M : Formula → Multigraph, Polytime encodeFormula Multigraph.bits M ∧ ∀ F,
+  ∃ M : Formula → Multigraph, Polytime encodeFormula Multigraph.bits M ∧ Multigraph.BoundedEdges M ∧ ∀ F,
     h ≤ (M F).n ∧
     (Lax641446.ReweightedInstances.Yes (J F) → HasLoad (M F).multiplicity (40002 * (M F).n^2)) ∧
     (Lax641446.ReweightedInstances.No h (J F) → Expands h (M F))
