@@ -1,0 +1,22 @@
+# Constant-Factor Hardness of Treewidth and Related Parameters
+
+This local Lax submission follows Édouard Bonnet’s 11-page manuscript. Theorem 1 gives the joint treedepth/cutwidth versus treewidth gap for every fixed real factor greater than 1 on simple cubic bipartite graphs. Corollary 2 gives gaps for 14 further objectives. Both statements use explicit polynomial-time reductions from 3-CNF with finite stack alphabets.
+
+The sibling submission `lax-641446` owns Lemma 3, including the balance and bounded-total-weight conditions. Its proof uses the representative structure in OpenAI’s construction. [Lemma 3](../uniform-sparsest-cut-hardness/concepts/Lax641446/ReweightedInstances.lean) · [Lean proof](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/ReweightedInstances.lean) · [Certificate search and upstream proof status](../uniform-sparsest-cut-hardness/README.md)
+
+## Proof status
+
+The product soundness proof counts separated ordered pairs by fibers and transfers the bound through rounding to integer multiplicities. The positive-case calculation sums the geometric series and the rounding error. For the cubic graph, majority rounding transfers expansion, and the sibling-cut hierarchy gives explicit cutwidth and treedepth witnesses. The negative treewidth bound uses the archive’s checked subcubic expansion theorem. The middle-cut and sum-of-prefix-cuts bounds give the bisection and arrangement estimates. [Treewidth input](https://github.com/EdouardBonnet/lax-920634/blob/4e1ce662f8ff75f2fa86d3a3973c871d3068c4c0/concepts/Lax920634/ExpansionTreewidth.lean)
+
+Theorem 1 has the following open dependencies in addition to the upstream score-test and rational-compilation construction.
+
+- `RoundedPower.construct` supplies the polynomial-time numbered Cartesian power with the specified multiplicities.
+- `RoundedPower.coordinate_splits` constructs the positive-case hierarchy with the per-coordinate and terminal-box weight estimates.
+- `PortExpanders.family` supplies the polynomial family of bipartite expanders with paired degree-2 ports from Lemma 5.
+- `CubicAssembly.construct` implements the port wiring, the lifted positive hierarchy, and the local counts on edges and moved vertices used in Proposition 6.
+
+Corollary 2 additionally uses `LayoutBounds.decomposition_widths` for the branch, carving, rank, boolean, mim, sim and clique-width comparisons and their stated linear variants, and `LayoutThreshold.writer` for the binary threshold transformation. The bisection and linear-arrangement comparisons have their own proofs.
+
+## Local validation
+
+Place this directory beside `uniform-sparsest-cut-hardness`. Run `lax build . --replay` in the sparsest-cut directory, then `lax build . --nonstrict --replay` here. The local path requirement connects these drafts. Archive submission of the width result requires the registered commit of the sparsest-cut port in both Lake files.

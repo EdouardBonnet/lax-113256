@@ -73,18 +73,22 @@ We write $\tw, \pw, \td, \cutw$ for treewidth, pathwidth, treedepth, and cutwidt
 We show that any contant-factor approximation for any of these parameters would imply that $\PP = \NP$.
 This builds on the recent constant-factor hardness of \textsc{Uniform Sparsest Cut}~\cite{openai}.
 
+% lax begin Lax113256.WidthHardness
 \begin{theorem}\label{thm:main}
 For every fixed~$r>1$, given a~cubic bipartite graph~$G$ and a~positive integer~$k$, it is $\NP$-hard to distinguish $\max\{\td(G),\cutw(G)\}\leqslant k$ from $\tw(G)>rk$.
 \end{theorem}
+% lax end
 
 Since $\tw(G) \leqslant \pw(G) \leqslant \td(G)-1$ and $\pw(G) \leqslant \cutw(G)$, \cref{thm:main} gives the claimed hardness for each of the four parameters.
 The reduction is deterministic, and the produced graphs are simple and unweighted.
 Computing cutwidth exactly was previously known to be~$\NP$-hard on subcubic graphs~\cite{ms}, as was computing treewidth on cubic graphs~\cite{cubic} (without any approximation gaps).
 
+% lax begin Lax113256.LayoutHardness
 \begin{corollary}\label{cor:layouts}
 For every fixed~$r>1$, it is $\NP$-hard on cubic bipartite graphs to approximate branchwidth, carving-width, \textsc{Minimum Bisection}, or \textsc{Minimum Linear Arrangement} within a~factor of~$r$.
 The same holds for rank-width, mim-width, sim-width, clique-width, and boolean-width, as well as for the linear variant of each.
 \end{corollary}
+% lax end
 
 Among the problems in~\cref{cor:layouts}, the previous multiplicative gaps we know of under~\mbox{$\PP\ne\NP$} alone concern mim-width, sim-width, and their linear variants.
 Bergougnoux, Bonnet, and Duron~\cite{bbd} proved it $\NP$-hard to distinguish linear mim-width at~most~$1211$ from sim-width at~least~$1216$.
@@ -208,6 +212,7 @@ For \emph{linear clique-width}, each disjoint union adds a~single vertex to the 
 The balanced cut and the lower bound on cut values below come from the reduction to \textsc{Uniform Sparsest Cut}~\cite[Sections~8.2--8.4]{openai}.
 We reweight the graph to bound its total edge weight in terms of~$h$ alone, as needed for the Cartesian power in~\cref{lem:power}.
 
+% lax begin Lax641446.ReweightedInstances
 \begin{lemma}\label{lem:base}
 For each fixed integer~$h\geqslant1$, a~polynomial-time reduction maps each $3$-CNF formula to a~graph~$J$ on~$\nu\geqslant2$ vertices with unit demands and nonnegative rational edge weights.
 The total edge weight is bounded by a~constant~$W$ depending only on~$h$.
@@ -216,6 +221,7 @@ The total edge weight is bounded by a~constant~$W$ depending only on~$h$.
   \item If the formula is unsatisfiable, $\val(S)\geqslant h/\nu^2$ for every~$\varnothing\ne S\subsetneq V(J)$.
 \end{itemize}
 \end{lemma}
+% lax end
 
 \begin{proof}
 We use the reduction from $3$-CNF satisfiability to \textsc{Uniform Sparsest Cut} in~\cite[Theorem~1.1]{openai} and follow the notation of its proof.
@@ -244,6 +250,7 @@ Each edge belongs to exactly one such set, at the least common ancestor of its e
 The \emph{branch} to a~leaf~$x$ is the path from the root to~$x$.
 Write~$B_T(x)$ for the nodes on this path other than~$x$.
 
+% lax begin Lax113256.CartesianPower
 \begin{lemma}\label{lem:power}
 Let~$J$ be the graph of \cref{lem:base} for fixed~$h$, and set~$\nu:=|V(J)|$.
 In the satisfiable case the cut given there has at~least~$\eta\nu$ vertices on each side, where~$\eta:=1/40000$.
@@ -252,6 +259,7 @@ Set~$s:=n^2$ and~$\beta:=1/\eta+2$.
 In the satisfiable case there is a~rooted binary tree~$T$ with leaf set~$V(M)$ such that \begin{equation}\label{eq:branch} \sum_{u\in B_T(x)} |E_u|\leqslant \beta s \qquad\text{for every }x\in V(M). \end{equation}
 In the unsatisfiable case, every~$S\subseteq V(M)$ satisfies $|\partial S|\geqslant h|S|(n-|S|)$.
 \end{lemma}
+% lax end
 
 \begin{proof}
 We construct~$M$ by rounding the edge weights of a~Cartesian power of~$J$.
@@ -287,6 +295,7 @@ Continue splitting each such set in two until each leaf represents a~single tupl
 Each edge inside~$L(u)$ is counted only at the split separating its endpoints.
 The weight counted along any branch is therefore at~most $\sum_{j=0}^{d-1}q^j+dWq^{d-1}\leqslant 1/\eta+1$.
 
+% lax begin Lax113256.PowerCuts
 In the unsatisfiable case, fix~$S\subseteq V(J)^d$.
 For each copy~$Q$ of~$J$ obtained by fixing all but one coordinate, set~$t_Q:=|S\cap V(Q)|$.
 The cut in~$Q$ separates~$t_Q(\nu-t_Q)$ pairs, so its weight before scaling is at~least~$h\,t_Q(\nu-t_Q)/\nu^2$ by \cref{lem:base}.
@@ -302,6 +311,7 @@ Each pair~$(x,y)\in S\times\setcomplement{S}$ contributes at its first step out 
 Thus~$\nu^{d-1}\sum_Q t_Q(\nu-t_Q)\geqslant |S|(n-|S|)$.
 Substituting this bound in the inequality for~$w(\partial S)$ and using~$n=\nu^d$ gives \[ w(\partial S)\geqslant \frac{h}{\nu^{d+1}}\frac{|S|(n-|S|)}{\nu^{d-1}} = h\,\frac{|S|(n-|S|)}{n^2}. \]
 For a~cut~$U\times V(J)^{d-1}$, the fraction of tuples on this side is~$|U|/\nu$, and the~$\nu^{d-1}$ copies of~$\partial_J U$ together have exactly the weight of the original cut.
+% lax end
 
 \begin{figure}[htbp]
 \centering
@@ -324,11 +334,13 @@ The product has total edge weight at~most~$dW$, so~$M$ has at~most~$s(dW+1)$ edg
 We replace each vertex of~$M$ by a~copy of the same bipartite graph, with two vertices of degree~$2$ reserved for each incident edge.
 Equal copy sizes ensure that a~union of copies contains the same fraction of vertices as its index set in~$M$.
 
+% lax begin Lax113256.PortExpanders
 \begin{lemma}\label{lem:expander}
 There are a~positive integer~$c$ and a~constant~$\gamma>0$ such that for each integer~$b\geqslant1$ one can construct in time polynomial in~$b$ a~simple bipartite graph~$F$ of order at~most~$cb$ and edge expansion at~least~$\gamma$.
 Its vertices have degree $2$ or $3$.
 The vertices of degree~$2$ induce a~disjoint union of at~least~$b+2$ edges.
 \end{lemma}
+% lax end
 
 \begin{proof}
 Take a~cubic bipartite expander~$D$ on~$O(b)$ vertices with at~least~$b+2$ edges and edge expansion at~least an absolute~$\gamma_0>0$.
@@ -346,14 +358,17 @@ At~most~$t$ groups meet both sides of~$U$, since the groups are connected and di
 It follows that \[ \min\{|U|,|V(F)\setminus U|\} \leqslant 4\min\{|U_0|,m-|U_0|\}+4t \leqslant 4(1+\gamma_0^{-1})t .\qedhere \]
 \end{proof}
 
+% lax begin Lax113256.CubicReplacement
 \begin{proposition}\label{prop:gap}
 There exist constants~$C\in\mathbb N$ and~$\delta>0$ such that, for each fixed integer~$h\geqslant1$, the reduction produces a~simple cubic bipartite graph~$G$ with the following properties.
 Let~$s$ be as in \cref{lem:power}.
 In the satisfiable case there is a~rooted binary tree~$T$ with leaf set~$V(G)$ such that \[ \sum_{u\in B_T(x)} |E_u|\leqslant Cs \qquad\text{for every }x\in V(G). \]
 In the unsatisfiable case, every~$S\subseteq V(G)$ satisfies \[ |\partial S|\geqslant \delta hs\,p(1-p),\qquad p:=|S|/|V(G)|. \]
 \end{proposition}
+% lax end
 
 \begin{proof}
+% lax begin Lax113256.CubicAssembly
 Apply \cref{lem:expander} with~$b:=\max\{s,\Delta(M)\}$ and set~$\ell:=|V(F)|$.
 Replace each vertex~$x$ of~$M$ by a~copy~$F_x$ of~$F$, using the same left and right sides of the bipartition in every copy.
 For each edge incident with~$x$, reserve a~distinct pair of adjacent vertices of degree~$2$ in~$F_x$.
@@ -364,6 +379,7 @@ The edges incident with~$x$ use at~most~$b$ of them, leaving at~least~$2$ unused
 Order the unused pairs cyclically and join the left vertex of each pair to the right vertex of the next.
 Each such edge is new because its endpoints lie on distinct edges of the induced matching in~$F_x$.
 This gives a~simple cubic bipartite graph on~$n\ell$ vertices in polynomial time.
+% lax end
 
 In the satisfiable case every edge incident with~$x$ is counted on the branch~$B_T(x)$ in~\cref{eq:branch}.
 Thus~$\Delta(M)\leqslant\beta s$ and~$\ell\leqslant c\beta s$.
@@ -392,11 +408,14 @@ In the unsatisfiable case~$\Omega(hs)$ edges cross this cut, so the bag contains
 
 \begin{proof}[Proof of \cref{thm:main}]
 Set~$k:=Cs+1$, with~$h$ to be chosen in terms of~$r$.
+% lax begin Lax113256Proofs.Cutwidth.order_bound
 In the satisfiable case order the leaves of the tree in \cref{prop:gap} from left to right.
 For any proper prefix, let~$x$ be the first leaf outside it (see~\cref{fig:prefix-cut}).
 The least common ancestor of the ends of each crossing edge lies on the path to~$x$, since the leaves below any node are consecutive.
 The cutwidth of this order is therefore at~most~$k-1$.
+% lax end
 
+% lax begin Lax113256Proofs.Treedepth.depth_bound
 For treedepth, construct an elimination forest recursively.
 At each internal node~$u$, select one endpoint of each remaining edge in~$E_u$.
 Arrange the distinct selected vertices in a~chain and delete them.
@@ -405,6 +424,7 @@ If the chain is empty, take their disjoint union.
 At a~leaf at~most one vertex remains.
 On any branch of the resulting forest, the splits lie on one branch of the original tree.
 Each split~$u$ adds at~most $|E_u|$ vertices, so the height is at~most~$k$.
+% lax end
 
 \begin{figure}[htbp]
 \centering
@@ -415,6 +435,7 @@ Selecting endpoint~$2$ of edge~\mbox{$2$--$8$} gives the root of the elimination
 \label{fig:prefix-cut}
 \end{figure}
 
+% lax begin Lax113256.WidthBounds
 For the converse, set~$v:=|V(G)|$ and take a~tree decomposition of width $\tw(G)$.
 It has a~bag~$B$ such that every component of~$G-B$ has at~most~$v/2$ vertices.
 To see this, assign each vertex to a~bag containing it and take a~centroid of the resulting weighted tree.
@@ -425,6 +446,8 @@ In either case~$v/3\leqslant |S|\leqslant 2v/3$.
 Every edge of $\partial S$ meets~$B$.
 In the unsatisfiable case \cref{prop:gap} gives \[ 3(\tw(G)+1)\geqslant 3|B|\geqslant \tfrac29 \delta hs . \]
 Since~$k\leqslant(C+1)s$, choosing $2\delta h/27>r(C+1)+1$ proves \cref{thm:main}.
+% lax end
+
 \end{proof}
 
 \begin{proof}[Proof of \cref{cor:layouts}]
@@ -435,12 +458,14 @@ Suppressing the root therefore gives a~carving decomposition of width at~most~$C
 In any carving decomposition, take a~centroid for the unit weights on the leaves.
 Its largest branch contains between $1/3$ and $1/2$ of the leaves, so the width in the unsatisfiable case is at~least $2\delta hs/9$.
 
+% lax begin Lax113256.LayoutBounds
 Set~$v:=|V(G)|$, which is even.
 The middle cut of the order from the proof of \cref{thm:main} is a~bisection of cost at~most~$Cs$.
 Every bisection in the unsatisfiable case costs at~least~$\delta hs/4$.
 The sum of the prefix cut sizes equals the sum of the edge lengths, since an edge of length~$j$ crosses exactly~$j$ prefixes.
 In the satisfiable case this sum is at~most $(v-1)Cs$.
 In the unsatisfiable case every order has sum at~least \[ \delta hs\sum_{i=1}^{v-1}\frac{i}{v}\left(1-\frac{i}{v}\right) =\delta hs\,\frac{v^2-1}{6v}. \]
+% lax end
 
 In a~subcubic graph a~cut of size~$t$ contains a~matching of size at~least~$t/24$ induced in the whole graph.
 Indeed, after selecting~$xy$, discard cut edges incident with a~vertex in~$N[x]\cup N[y]$.
