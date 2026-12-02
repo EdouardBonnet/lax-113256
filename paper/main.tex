@@ -14,7 +14,7 @@
 \usepackage{xcolor}
 \definecolor{link}{RGB}{29,67,103}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,matrix}
+\usetikzlibrary{arrows.meta}
 \input{figures/tuple-grid}
 \usepackage[colorlinks=true,allcolors=link,pdfusetitle,pdfauthor={Édouard Bonnet}]{hyperref}
 \usepackage[capitalise,noabbrev,nameinlink]{cleveref}
@@ -319,13 +319,12 @@ The cut in~$Q$ separates~$t_Q(\nu-t_Q)$ pairs, so its weight before scaling is a
 Each edge of~$J^{\square d}$ belongs to exactly one such copy.
 Scaling by $1/\nu^{d-1}$ and summing gives \[ w(\partial S)\geqslant \frac{h}{\nu^{d+1}}\sum_Q t_Q(\nu-t_Q). \]
 To lower-bound this sum, take arbitrary~$x,y\in V(J)^d$ and set \[ z_i:=(y_1,\ldots,y_i,x_{i+1},\ldots,x_d) \qquad(0\leqslant i\leqslant d). \]
-Count the triples~$(x,y,i)$ with~$1\leqslant i\leqslant d$,~$z_{i-1}\in S$, and~$z_i\notin S$.
+For each ordered pair~$(x,y)$, count one triple~$(x,y,i)$ for every step~$i$ with~$z_{i-1}\in S$ and~$z_i\notin S$.
 The common entries outside coordinate~$i$ determine the copy~$Q$ containing~$z_{i-1}$ and~$z_i$.
 In~$Q$ there are~$t_Q$ choices for~$z_{i-1}$ and~$\nu-t_Q$ for~$z_i$.
 Only the first~$i-1$ entries of~$x$ and the last~$d-i$ entries of~$y$ then remain free, so the copy contributes exactly~$\nu^{d-1}t_Q(\nu-t_Q)$ triples (see~\cref{fig:coordinate-changes}).
 
-Each pair~$(x,y)\in S\times\setcomplement{S}$ contributes at its first step out of~$S$, since~$z_0=x\in S$ and~$z_d=y\notin S$.
-Thus~$\nu^{d-1}\sum_Q t_Q(\nu-t_Q)\geqslant |S|(n-|S|)$.
+Every chain from~$S$ to~$\setcomplement{S}$ leaves~$S$ at~least once, so~$\nu^{d-1}\sum_Q t_Q(\nu-t_Q)\geqslant |S|(n-|S|)$.
 Substituting this bound in the inequality for~$w(\partial S)$ and using~$n=\nu^d$ gives \[ w(\partial S)\geqslant \frac{h}{\nu^{d+1}}\frac{|S|(n-|S|)}{\nu^{d-1}} = h\,\frac{|S|(n-|S|)}{n^2}. \]
 For a~cut~$U\times V(J)^{d-1}$, the fraction of tuples on this side is~$|U|/\nu$, and the~$\nu^{d-1}$ copies of~$\partial_J U$ together have exactly the weight of the original cut.
 % lax end
@@ -333,8 +332,8 @@ For a~cut~$U\times V(J)^{d-1}$, the fraction of tuples on this side is~$|U|/\nu$
 \begin{figure}[htbp]
 \centering
 \input{figures/coordinate-changes}
-\caption{Each of the~$t_Q(\nu-t_Q)$ exits in~$Q$ occurs on~$\nu^{i-1}\nu^{d-i}=\nu^{d-1}$ chains, one for each choice of the bracketed entries.
-Every chain from~$S$ to~$\setcomplement{S}$ has a~first exit.}
+\caption{The free entries give~\mbox{$\nu^{i-1}\nu^{d-i}=\nu^{d-1}$} chains through the marked exit, including any that left~$S$ before step~$i$.
+Dotted curves represent intermediate steps.}
 \label{fig:coordinate-changes}
 \end{figure}
 
