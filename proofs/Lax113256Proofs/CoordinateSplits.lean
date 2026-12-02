@@ -197,16 +197,6 @@ private theorem build_region (J : Graph) (W : ℚ) (weight : totalWeight J ≤ W
     rw [vl.2,vr.2,Finset.sum_eq_sum_Ico_succ_bot (by omega : j < d) (fun i => q^i),mul_add]
     linarith only [cross,max_le bl br]
 
-private theorem raw_symmetric (J : Graph) (k : ℕ) (x y : Tuple J.n k) :
-    rawEdge J k x y = rawEdge J k y x := by
-  induction k with
-  | zero => rfl
-  | succ k ih =>
-    obtain ⟨i,x⟩ := x
-    obtain ⟨j,y⟩ := y
-    by_cases h : x = y <;> by_cases g : i = j <;>
-      simp [rawEdge,J.symmetric i j,ih x y,h,g,eq_comm]
-
 /--
 ---
 conclusion: Lax113256.RoundedPower.coordinate_splits

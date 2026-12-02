@@ -10,7 +10,7 @@ The product soundness proof counts separated ordered pairs by fibers and transfe
 
 Theorem 1 has the following open dependencies in addition to the upstream score-test and rational-compilation construction.
 
-- `RoundedPower.construct` supplies the polynomial-time numbered Cartesian power with the specified multiplicities.
+- `RoundedPower.writer` is the bit-complexity proof for writing the explicit rounded product matrix. The code numbers tuples in base $n$, computes multiplicities, and composes the product writer with the base reduction. [Product construction](concepts/Lax113256/RoundedPower.lean) · [Composition proof](proofs/Lax113256Proofs/RoundedPower.lean)
 - `PortExpanders.family` supplies the polynomial family of bipartite expanders with paired degree-2 ports from Lemma 5.
 - `CubicAssembly.construct` implements the port wiring, the lifted positive hierarchy, and the local counts on edges and moved vertices used in Proposition 6.
 

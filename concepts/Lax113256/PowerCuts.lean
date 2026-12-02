@@ -20,6 +20,10 @@ instance instFintypeTuple (n : ℕ) : (d : ℕ) → Fintype (Tuple n d)
   | 0 => inferInstanceAs (Fintype Unit)
   | d+1 => letI := instFintypeTuple n d; inferInstanceAs (Fintype (Fin n × Tuple n d))
 
+instance instDecidableEqTuple (n : ℕ) : (d : ℕ) → DecidableEq (Tuple n d)
+  | 0 => inferInstanceAs (DecidableEq Unit)
+  | d+1 => letI := instDecidableEqTuple n d; inferInstanceAs (DecidableEq (Fin n × Tuple n d))
+
 def cross (a b : Bool) : ℚ := if a = true ∧ b = false then 1 else 0
 
 def pairs {V : Type} [Fintype V] (f : V → Bool) : ℚ := ∑ u, ∑ v, cross (f u) (f v)
