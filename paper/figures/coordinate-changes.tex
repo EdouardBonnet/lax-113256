@@ -1,7 +1,6 @@
 \begin{tikzpicture}[tuple diagram,
     route/.style={draw=black!55, line width=.55pt},
-    marked route/.style={draw=link, line width=1.05pt},
-    omitted steps/.style={dash pattern=on .65pt off 2.1pt, line cap=round},
+    marked route/.style={draw=figureViolet, line width=1.05pt},
     state/.style={circle, draw=black!65, fill=white, inner sep=1.4pt}]
   \coordinate (before) at (-1.18,0);
   \coordinate (after)  at ( 1.18,0);
@@ -22,20 +21,20 @@
           \draw[route] \outerstep{\row*\offset}{\row*.52};
           \node[state] at (5.38,{\row*\offset}) {};
         }
-        \draw[route,omitted steps] \middlesteps{\row*.52};
+        \draw[route] \middlesteps{\row*.52};
         \node[state] at (3.5,{\row*.52}) {};
       }
       \node[inner sep=0pt] at (5.38,.05) {$\vdots$};
       \draw[marked route] \outerstep{\chosen*.38}{\chosen*.52};
-      \draw[marked route,omitted steps] \middlesteps{\chosen*.52};
-      \fill[link] (5.38,{\chosen*.38}) circle[radius=1.8pt]
+      \draw[marked route] \middlesteps{\chosen*.52};
+      \fill[figureViolet] (5.38,{\chosen*.38}) circle[radius=1.8pt]
                    (3.5,{\chosen*.52}) circle[radius=1.8pt];
     \end{scope}
   }
   \draw[marked route,-{Stealth[length=2.3mm]},shorten >=2.8pt] (before) -- (after);
   \foreach \tip/\statelabel/\choices in {before/{\bm{z_{i-1}}\in S}/{t_Q},
                                          after/{\bm{z_i}\notin S}/{\nu-t_Q}} {
-    \fill[link] (\tip) circle[radius=2.1pt];
+    \fill[figureViolet] (\tip) circle[radius=2.1pt];
     \node[anchor=base] at ([yshift=7pt]\tip) {$\statelabel$};
     \node[anchor=base] at ([yshift=-14pt]\tip) {$\choices$ choices};
   }

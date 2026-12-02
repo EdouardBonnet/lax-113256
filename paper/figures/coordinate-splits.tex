@@ -18,4 +18,13 @@
   \path (refine-1-1) -- node[midway,left=4pt,inner sep=0pt] {$\bm{x_2=3}$} (refine-2-2);
   \path (refine-2-2) -- node[pos=.36,right=3pt,inner sep=0pt] {$\bm{x_3=4}$} (refine-3-5);
   \node[below=2pt] at (refine-3-5) {$\bm{x=(2,3,4)}$};
+
+  \begin{scope}[shift={(6.4,-.95)},y=.88cm]
+    \draw[black!75,line width=.8pt] (0,0) -- (0,-3);
+    \draw[densely dashed] (-.52,-1.5) -- (1.03,-1.5);
+    \foreach \i in {1,...,4}
+      \node[tree number] at (0,{1-\i}) {$\i$};
+    \node[anchor=west] at (.36,-.5) {$S_\ast$};
+    \node[anchor=west] at (.36,-2.5) {$\setcomplement{S_\ast}$};
+  \end{scope}
 \end{tikzpicture}

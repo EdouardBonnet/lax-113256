@@ -25,9 +25,9 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{claim}{Claim}[theorem]
-\newenvironment{claimproof}
-  {\renewcommand{\qedsymbol}{\ensuremath{\lozenge}}\begin{proof}[Proof of the claim]}
-  {\end{proof}}
+\newenvironment{proofclaim}
+  {\renewcommand{\qedsymbol}{\ensuremath{\lozenge}}\proof[Proof of the claim]}
+  {\endproof}
 \DeclareMathOperator{\tw}{tw}
 \DeclareMathOperator{\pw}{pw}
 \DeclareMathOperator{\td}{td}
@@ -58,8 +58,7 @@
 \maketitle
 
 \begin{abstract}
-For every fixed~$r>1$, it is $\NP$-hard to distinguish a~graph of treedepth and cutwidth at~most~$k$ from a~graph of treewidth greater than~$rk$.
-This holds for cubic bipartite graphs.
+We show that for every fixed~$r>1$, it is $\NP$-hard to distinguish cubic bipartite graphs with treedepth and cutwidth at~most~$k$ from those with treewidth greater than~$rk$.
 With a~single reduction, we thus rule out a~polynomial-time approximation algorithm within any constant factor for treewidth, pathwidth, treedepth, cutwidth, clique-width, rank-width, mim-width, sim-width, \textsc{Minimum Linear Arrangement} and \textsc{Minimum Bisection}, under \mbox{$\PP \neq \NP$} alone.
 The proof leverages OpenAI's hardness result for \textsc{Uniform Sparsest Cut}.
 \end{abstract}
@@ -76,7 +75,7 @@ The author ruled out a~factor of $1.00005$ (in particular, a~PTAS) for treewidth
 For pathwidth, Bodlaender et al.~\cite{bghk} had ruled out approximation within any fixed \emph{additive} error.
 We write $\tw, \pw, \td, \cutw$ for treewidth, pathwidth, treedepth, and cutwidth, respectively.
 \cref{sec:prelim} gives their definitions.
-We show that any contant-factor approximation for any of these parameters would imply that $\PP = \NP$.
+We show that any constant-factor approximation for any of these parameters would imply that \mbox{$\PP=\NP$}.
 This builds on the recent constant-factor hardness of \textsc{Uniform Sparsest Cut}~\cite{openai}.
 
 % lax begin Lax113256.WidthHardness
@@ -115,7 +114,7 @@ Then every vertex is replaced by a~subcubic expander, and vertex gadgets are lin
 
 For positive instances, the recursive split naturally comes from applying the sparse cut coordinate by coordinate.
 At each step, the edge weight crossing between two siblings decreases geometrically, so the \emph{sum} of edge cuts along \emph{an entire branch} is controlled.
-(After we split along each coordinate, the remaining graph is small enough that the carving-decomposition can be picked arbitrarily.)
+After all~$d$ coordinate splits, the edges within each remaining set have total weight at~most~$1$, so we may refine each set arbitrarily.
 This property means that the left-to-right order on the leaves of the carving-decomposition witnesses bounded cutwidth.
 A~witness of low treedepth can also readily be built.
 
@@ -123,11 +122,11 @@ For negative instances, every cut with a~fraction~$p$ of the vertices on one sid
 To show that, fix any cut $(S,\setcomplement{S})$ in the power, and morph a~tuple (i.e., vertex of the power) in $S$ to another tuple in $\setcomplement{S}$ by changing one coordinate at a~time.
 The first time we move into $\setcomplement{S}$, all the coordinates but, say, the $i$th are fixed to $X=(a_1, \ldots, a_{i-1}, \bullet, a_{i+1}, \ldots, a_d)$.
 Note that $X$ induces a~copy of~$J$ and we just moved from one side of the cut to the other in the projection of $(S,\setcomplement{S})$ over~$X$.
-Thus, a~large fraction of edges in any cut of~$J$ implies the same in the cut $(S,\setcomplement{S})$.
+Thus this cut in the Cartesian power also has weight at~least~$hp(1-p)$.
 The absence of a~sparse cut in the Cartesian power implies a~lower bound on the treewidth of the eventual bipartite cubic graph.
 
 Our cubic bipartite instances also give hardness for \textsc{Interval Graph Completion}, since on cubic graphs the minimum number of edges in an interval supergraph is within a~factor of~$3$ of the \textsc{Minimum Linear Arrangement} cost~\cite[Section~1.5]{wapl}.
-For \textsc{Minimum Fill-In}, the same hardness follows by taking a~higher Cartesian power and replacing each vertex of degree~$D$ in the multigraph of~\cref{lem:power} by an expander of order~$\Theta(D)$.
+An~$r$-approximation for the number of added edges would give the same guarantee for the total after adding~$|E(G)|$ to both the computed cost and the optimum.
 
 \paragraph{Related work.}
 As a~function of the optimum~$\text{OPT}$, the best known polynomial-time approximation ratio for treewidth is~$O(\sqrt{\log\text{OPT}})$, due to Feige, Hajiaghayi, and Lee~\cite{fhl}.
@@ -280,26 +279,27 @@ We construct~$T$ from the root down as in~\cref{fig:coordinate-splits}.
 The leaf set at the root is~$V(J)^d$, the set of all tuples~$x=(x_1,\ldots,x_d)$.
 At each node~$u$ of depth~$j<d$, create two children with leaf sets \[ \{x\in L(u) : x_{j+1}\in S_\ast\} \qquad\text{and}\qquad \{x\in L(u) : x_{j+1}\notin S_\ast\}. \]
 
-\noindent\begin{minipage}{\linewidth}
+\begin{samepage}
 % lax begin Lax113256.RoundedPower
 \begin{claim}\label{clm:split-weight}
 At every node~$u$ of depth~$j<d$, the split has weight \[ w(E_u)=\frac{|L(u)|}{n}\,w(\partial_J S_\ast)\leqslant q^j. \]
 \end{claim}
 
-\begin{claimproof}
+\begin{proofclaim}
 Group the tuples in~$L(u)$ that agree outside coordinate~$j+1$.
 This coordinate ranges over all~$\nu$ vertices of~$J$, so each group induces a~copy of~$J$ and there are~$|L(u)|/\nu$ groups.
 Every edge of~$E_u$ changes coordinate~$j+1$, and the edges of~$E_u$ in each copy correspond exactly to~$\partial_J S_\ast$.
 Each copy therefore contributes~$w(\partial_J S_\ast)/\nu^{d-1}$, giving the equality since~$n=\nu^d$.
 Each of the first~$j$ coordinates ranges over a~side of size at~most~$q\nu$, so~$|L(u)|\leqslant(q\nu)^j\nu^{d-j}=nq^j$.
 The inequality follows because~$w(\partial_J S_\ast)\leqslant1$ by~\cref{lem:base}.
-\end{claimproof}
+\end{proofclaim}
 % lax end
-\end{minipage}
+\end{samepage}
 
 At a~node~$u$ of depth~$d$, all coordinates are restricted.
 For each coordinate, at~most $(q\nu)^{d-1}$ choices of the other entries occur in~$L(u)$.
-Each choice gives a~copy of~$J$ of weight at~most~$W/\nu^{d-1}$, so the edges inside~$L(u)$ have total weight at~most~$dWq^{d-1}\leqslant1$ by the choice of~$d$.
+For each such choice, the corresponding tuples in~$L(u)$ induce a~subgraph of one copy of~$J$ and hence span edges of total weight at~most~$W/\nu^{d-1}$.
+Thus the edges inside~$L(u)$ have total weight at~most~$dWq^{d-1}\leqslant1$ by the choice of~$d$.
 Continue splitting each such set in two until each leaf represents a~single tuple.
 Each edge inside~$L(u)$ is counted only at the split separating its endpoints.
 Together with~\cref{clm:split-weight}, this bounds the weight along any branch by~$\sum_{j=0}^{d-1}q^j+dWq^{d-1}\leqslant 1/\eta+1$.
@@ -332,8 +332,7 @@ For a~cut~$U\times V(J)^{d-1}$, the fraction of tuples on this side is~$|U|/\nu$
 \begin{figure}[htbp]
 \centering
 \input{figures/coordinate-changes}
-\caption{The free entries give~\mbox{$\nu^{i-1}\nu^{d-i}=\nu^{d-1}$} chains through the marked exit, including any that left~$S$ before step~$i$.
-Dotted curves represent intermediate steps.}
+\caption{The free entries give~\mbox{$\nu^{i-1}\nu^{d-i}=\nu^{d-1}$} chains through the marked exit, including any that left~$S$ before step~$i$.}
 \label{fig:coordinate-changes}
 \end{figure}
 
@@ -448,9 +447,9 @@ Each split~$u$ adds at~most $|E_u|$ vertices, so the height is at~most~$k$.
 \begin{figure}[htbp]
 \centering
 \input{figures/prefix-cut}
-\caption{In the Cartesian square of~\mbox{$1$--$2$--$3$}, each edge leaving the prefix~$\{1,\ldots,6\}$ is labeled by the set~$E_t$ containing it.
-The paths from~$6$ and~$8$ meet at~$u$, so~$e=\{6,8\}\in E_u$.
-Choosing the middle column at the root gives the chain~\mbox{$4$--$6$--$7$} in the elimination tree.}
+\caption{Each edge leaving the prefix~$\{1,\ldots,6\}$ in the Cartesian square of~\mbox{$1$--$2$--$3$} has the color of the split separating its ends.
+The dashed paths meet at~$v$, so~$\{6,8\}\in E_v$.
+The middle column, chosen at the root, forms the chain~\mbox{$4$--$6$--$7$} in the elimination tree.}
 \label{fig:prefix-cut}
 \end{figure}
 
@@ -499,6 +498,10 @@ Give each earlier vertex with a~later neighbor its own label, and use a~common l
 With one extra label for the incoming vertex this gives a~linear clique-width expression using at~most~$Cs+2$ labels.
 Choosing~$h$ sufficiently large makes each of the gaps larger than~$r$.
 \end{proof}
+
+\paragraph{AI disclosure.}
+Even though the reduction from \textsc{Uniform Sparsest Cut} to the various width parameters is not immediate, GPT-6.2 Astra confirmed that it requires a~comparatively smaller extra effort compared to the reduction in~\cite{openai}. 
+The author tried to make the presentation as good as possible for human readers.
 
 \renewcommand{\bibfont}{\raggedright}
 \bibliographystyle{abbrvnat}
