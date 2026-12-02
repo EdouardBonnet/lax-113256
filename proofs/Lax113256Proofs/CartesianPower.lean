@@ -27,7 +27,7 @@ theorem reduction (h : ℕ) (_hh : 0 < h) (W : ℚ) (J : Formula → Graph)
     have bound := Lax113256.RoundedPower.edge_count (J F) d (M F) e edges
     rw [mul_comm (↑⌈(d : ℚ)*W+1⌉₊ : ℚ)]
     exact bound.trans (mul_le_mul_of_nonneg_left
-      ((add_le_add_right (mul_le_mul_of_nonneg_left (weight F) (Nat.cast_nonneg d)) 1).trans
+      ((add_le_add (mul_le_mul_of_nonneg_left (weight F) (Nat.cast_nonneg d)) (le_refl (1 : ℚ))).trans
         (Nat.le_ceil _)) (sq_nonneg _))
   intro F
   obtain ⟨e,edges⟩ := make F
