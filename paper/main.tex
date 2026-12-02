@@ -218,7 +218,6 @@ For \emph{linear clique-width}, each disjoint union adds a~single vertex to the 
 The balanced cut and the lower bound on cut values below come from the reduction to \textsc{Uniform Sparsest Cut}~\cite[Sections~8.2--8.4]{openai}.
 We reweight the graph to bound its total edge weight in terms of~$h$ alone, as needed for the Cartesian power in~\cref{lem:power}.
 
-% lax begin Lax641446.ReweightedInstances
 \begin{lemma}\label{lem:base}
 For each fixed integer~$h\geqslant1$, a~polynomial-time reduction maps each $3$-CNF formula to an instance of \textsc{Uniform Sparsest Cut} on a~graph~$J$ with~$\nu\geqslant2$ vertices, unit demands, and nonnegative rational edge weights.
 The total edge weight is bounded by a~constant~$W$ depending only on~$h$.
@@ -227,7 +226,6 @@ The total edge weight is bounded by a~constant~$W$ depending only on~$h$.
   \item If the formula is unsatisfiable, $\val(S)\geqslant h/\nu^2$ for every~$\varnothing\ne S\subsetneq V(J)$.
 \end{itemize}
 \end{lemma}
-% lax end
 
 \begin{proof}
 We use the reduction from $3$-CNF satisfiability to \textsc{Uniform Sparsest Cut} in~\cite[Theorem~1.1]{openai} and follow the notation of its proof.
@@ -283,6 +281,7 @@ The leaf set at the root is~$V(J)^d$, the set of all tuples~$x=(x_1,\ldots,x_d)$
 At each node~$u$ of depth~$j<d$, create two children with leaf sets \[ \{x\in L(u) : x_{j+1}\in S_\ast\} \qquad\text{and}\qquad \{x\in L(u) : x_{j+1}\notin S_\ast\}. \]
 
 \noindent\begin{minipage}{\linewidth}
+% lax begin Lax113256.RoundedPower
 \begin{claim}\label{clm:split-weight}
 At every node~$u$ of depth~$j<d$, the split has weight \[ w(E_u)=\frac{|L(u)|}{n}\,w(\partial_J S_\ast)\leqslant q^j. \]
 \end{claim}
@@ -295,6 +294,7 @@ Each copy therefore contributes~$w(\partial_J S_\ast)/\nu^{d-1}$, giving the equ
 Each of the first~$j$ coordinates ranges over a~side of size at~most~$q\nu$, so~$|L(u)|\leqslant(q\nu)^j\nu^{d-j}=nq^j$.
 The inequality follows because~$w(\partial_J S_\ast)\leqslant1$ by~\cref{lem:base}.
 \end{claimproof}
+% lax end
 \end{minipage}
 
 At a~node~$u$ of depth~$d$, all coordinates are restricted.
