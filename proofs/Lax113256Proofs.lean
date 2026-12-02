@@ -1,3 +1,6 @@
+import Lax113256Proofs.BinaryDivision
+import Lax113256Proofs.BitBlocks
+import Lax113256Proofs.CapacityEncoding
 import Lax113256Proofs.CartesianPower
 import Lax113256Proofs.Carving
 import Lax113256Proofs.CliqueLayouts
@@ -15,6 +18,7 @@ import Lax113256Proofs.LinearExpressions
 import Lax113256Proofs.Polytime
 import Lax113256Proofs.PowerCuts
 import Lax113256Proofs.RoundedPower
+import Lax113256Proofs.RoundedWriter
 import Lax113256Proofs.Rounding
 import Lax113256Proofs.ThresholdArithmetic
 import Lax113256Proofs.Treedepth

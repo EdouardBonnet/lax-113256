@@ -1,41 +1,15 @@
 import Lax113256.LayoutThreshold
 import Lax113256Proofs.Polytime
-import Lax113256Proofs.ThresholdArithmetic
+import Lax113256Proofs.BitBlocks
 import Lax253009Proofs.RegisteredBridge.MultitapeTransducer
 import Lax253009Proofs.RegisteredBridge.FiniteAlphabet
 
 namespace Lax113256Proofs.LayoutThreshold
 
 open Lax113256.WidthInstances Lax113256.LayoutParameters Lax113256.LayoutBounds
-open Lax641446.GapReduction Lax113256Proofs.ThresholdArithmetic
+open Lax641446.GapReduction Lax113256Proofs.ThresholdArithmetic Lax113256Proofs.BitBlocks
 open Lax253009Proofs.PCPFoundation Lax253009Proofs.PCPFoundation.Complexity
 open Lax253009Proofs.RegisteredBridge
-
-private def header (z : Word) := (runTrue z z.length).length
-
-private theorem header_fp : UnaryFn header := by
-  apply UnaryFn.length
-  apply CobhamFP_subset_FP
-  exact Cobham.runTrueFn (FP_subset_CobhamFP id_mem_FP) (FP_subset_CobhamFP id_mem_FP)
-
-private theorem header_block (x t : Word) : header (block x ++ t) = x.length := by
-  unfold header
-  rw [runTrue_length (n := x.length)]
-  · simp [block]
-  · intro i hi
-    rw [block,List.append_assoc,bitOf_append_left (by simpa using hi),bitOf_eq_getElem (by simpa using hi)]
-    simp
-  · rw [block,List.append_assoc,bitOf_append_right (by simp)]
-    simp [bitOf]
-
-private def payload (z : Word) := (z.drop (header z+1)).take (header z)
-
-private theorem payload_fp : payload ∈ FP :=
-  take_fp header_fp (drop_fp (header_fp.add (UnaryFn.const 1)) id_mem_FP)
-
-private theorem payload_block (x t : Word) : payload (block x ++ t) = x := by
-  rw [payload,header_block]
-  simp [block,List.append_assoc,List.drop_append]
 
 private def order (z : Word) := min (BinaryNat.fromBitsLE (payload z)) z.length
 
@@ -90,9 +64,6 @@ private theorem coefficient_fp (P : Parameter) : UnaryFn (coefficient P) := by
 
 private theorem coefficient_bits (P : Parameter) (I : Lax113256.WidthInstances.Instance) :
     coefficient P I.bits = scale P I.G := by cases P <;> simp [coefficient,scale,order_bits]
-
-private theorem output_block_fp {f : Word → Word} (hf : f ∈ FP) : (fun z => block (f z)) ∈ FP :=
-  Cobham.appendFn_mem_FP (UnaryFn.length hf).mem_FP (Cobham.appendFn_mem_FP (constFn_mem_FP [false]) hf)
 
 private def rewriteThreshold (P : Parameter) (z : Word) : Word :=
   z.take (boundary z) ++ block (digits (coefficient P z) (coefficient P z) (payload (z.drop (boundary z))))

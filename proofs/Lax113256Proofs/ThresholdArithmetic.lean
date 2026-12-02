@@ -146,12 +146,13 @@ private theorem step_fp : step ∈ FP := by
   exact mem_FP_pair (mem_FP_pair a ((v.div (UnaryFn.const 2)).mem_FP))
     (mem_FP_pair tail (Cobham.appendFn_mem_FP flag r))
 
-/-- A coefficient available in unary multiplies an arbitrary binary threshold plus one. -/
-theorem product_fp {a : Word → ℕ} {x : Word → Word} (ha : UnaryFn a) (hx : x ∈ FP) :
-    (fun z => digits (a z) (a z) (x z)) ∈ FP := by
-  let start (z : Word) : State := ⟨a z,a z,x z,[]⟩
+/-- Multiplication by a unary coefficient, with a bounded initial carry. -/
+theorem digits_fp {a c : Word → ℕ} {x : Word → Word} (ha : UnaryFn a) (hc : UnaryFn c)
+    (boundCarry : ∀ z, c z ≤ a z) (hx : x ∈ FP) :
+    (fun z => digits (a z) (c z) (x z)) ∈ FP := by
+  let start (z : Word) : State := ⟨a z,c z,x z,[]⟩
   let init (z : Word) := pack (start z)
-  have hinit : init ∈ FP := mem_FP_pair (mem_FP_pair ha.mem_FP ha.mem_FP)
+  have hinit : init ∈ FP := mem_FP_pair (mem_FP_pair ha.mem_FP hc.mem_FP)
     (mem_FP_pair hx (constFn_mem_FP []))
   have bound : UnaryFn (fun z => 10*(a z+(x z).length+1)) :=
     (UnaryFn.const 10).mul ((ha.add (UnaryFn.length hx)).add (UnaryFn.const 1))
@@ -160,7 +161,7 @@ theorem product_fp {a : Word → ℕ} {x : Word → Word} (ha : UnaryFn a) (hx :
     step_fp hinit hx bound.mem_FP (fun z j hj => by
       change (step^[j] (pack (start z))).length ≤ _
       rw [← semi.iterate_right j (start z),List.length_replicate]
-      obtain ⟨af,cf,nf,of',_⟩ := run_bounds (start z) (by rfl) j hj
+      obtain ⟨af,cf,nf,of',_⟩ := run_bounds (start z) (boundCarry z) j hj
       simp only [pack,pair_length,List.length_replicate]
       dsimp only [start,List.length_nil] at af cf nf of' ⊢
       omega)
@@ -174,10 +175,14 @@ theorem product_fp {a : Word → ℕ} {x : Word → Word} (ha : UnaryFn a) (hx :
     (carryWord (step^[((x z).length)] (pack (start z)))).length.bits = _
   rw [← semi.iterate_right _ (start z)]
   let u := next^[((x z).length)] (start z)
-  obtain ⟨_,_,count,_,same⟩ := run_bounds (start z) (by rfl) (x z).length (le_refl _)
+  obtain ⟨_,_,count,_,same⟩ := run_bounds (start z) (boundCarry z) (x z).length (le_refl _)
   have empty : u.unread = [] := List.length_eq_zero_iff.mp (by simpa [u,start] using count)
-  change result u = digits (a z) (a z) (x z) at same
+  change result u = digits (a z) (c z) (x z) at same
   change (outputWord (pack u)).reverse ++ (carryWord (pack u)).length.bits = _
   simpa only [result,empty,digits,outputWord,carryWord,pack,pairSnd_pair,pairFst_pair,List.length_replicate] using same
+
+/-- Multiply the successor of a binary input by the coefficient. -/
+theorem product_fp {a : Word → ℕ} {x : Word → Word} (ha : UnaryFn a) (hx : x ∈ FP) :
+    (fun z => digits (a z) (a z) (x z)) ∈ FP := digits_fp ha ha (fun _ => le_rfl) hx
 
 end Lax113256Proofs.ThresholdArithmetic
