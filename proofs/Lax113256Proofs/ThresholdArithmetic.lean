@@ -1,12 +1,12 @@
-import Lax253009Proofs.PCPFoundation.Classes.P.NatCodes
-import Lax253009Proofs.RegisteredBridge.ComputableFiniteFunctions
+import Lax323828Proofs.PCPFoundation.Classes.P.NatCodes
+import Lax323828Proofs.RegisteredBridge.ComputableFiniteFunctions
 import Mathlib.Computability.Encoding
 import Mathlib.Tactic
 
 namespace Lax113256Proofs.ThresholdArithmetic
 
-open Lax253009Proofs.PCPFoundation Lax253009Proofs.PCPFoundation.Complexity
-open Lax253009Proofs.RegisteredBridge
+open Lax323828Proofs.PCPFoundation Lax323828Proofs.PCPFoundation.Complexity
+open Lax323828Proofs.RegisteredBridge
 
 abbrev Word := List Bool
 

@@ -1,15 +1,15 @@
 import Lax113256.LayoutThreshold
 import Lax113256Proofs.Polytime
 import Lax113256Proofs.BitBlocks
-import Lax253009Proofs.RegisteredBridge.MultitapeTransducer
-import Lax253009Proofs.RegisteredBridge.FiniteAlphabet
+import Lax323828Proofs.RegisteredBridge.MultitapeTransducer
+import Lax323828Proofs.RegisteredBridge.FiniteAlphabet
 
 namespace Lax113256Proofs.LayoutThreshold
 
 open Lax113256.WidthInstances Lax113256.LayoutParameters Lax113256.LayoutBounds
 open Lax641446.GapReduction Lax113256Proofs.ThresholdArithmetic Lax113256Proofs.BitBlocks
-open Lax253009Proofs.PCPFoundation Lax253009Proofs.PCPFoundation.Complexity
-open Lax253009Proofs.RegisteredBridge
+open Lax323828Proofs.PCPFoundation Lax323828Proofs.PCPFoundation.Complexity
+open Lax323828Proofs.RegisteredBridge
 
 private def order (z : Word) := min (BinaryNat.fromBitsLE (payload z)) z.length
 

@@ -1,6 +1,7 @@
 import Lax113256.CartesianPower
 import Lax113256.CubicAssembly
 import Lax113256.CubicReplacement
+import Lax113256.CubicWiring
 import Lax113256.Hierarchies
 import Lax113256.LayoutBounds
 import Lax113256.LayoutHardness

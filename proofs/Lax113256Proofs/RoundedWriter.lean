@@ -1,14 +1,14 @@
 import Lax113256.RoundedPower
 import Lax113256Proofs.CapacityEncoding
 import Lax113256Proofs.BinaryDivision
-import Lax253009Proofs.RegisteredBridge.MultitapeTransducer
-import Lax253009Proofs.RegisteredBridge.GraphAlgorithm
+import Lax323828Proofs.RegisteredBridge.MultitapeTransducer
+import Lax323828Proofs.RegisteredBridge.GraphAlgorithm
 
 namespace Lax113256Proofs.RoundedWriter
 
 open Lax641446.FiniteCuts Lax641446.GapReduction Lax113256.Hierarchies Lax113256.PowerCuts Lax113256.RoundedPower
 open Lax113256Proofs.BitBlocks Lax113256Proofs.CapacityEncoding Lax113256Proofs.ThresholdArithmetic Lax113256Proofs.BinaryDivision
-open Lax253009Proofs.PCPFoundation Lax253009Proofs.PCPFoundation.Complexity Lax253009Proofs.RegisteredBridge
+open Lax323828Proofs.PCPFoundation Lax323828Proofs.PCPFoundation.Complexity Lax323828Proofs.RegisteredBridge
 
 private theorem fixed_power {f : Word → ℕ} (hf : UnaryFn f) (d : ℕ) : UnaryFn fun z => (f z)^d := by
   induction d with

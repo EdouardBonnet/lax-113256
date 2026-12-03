@@ -1,12 +1,12 @@
 import Lax113256Proofs.ThresholdArithmetic
-import Lax253009Proofs.PCPFoundation.Classes.Containments.Internal.BinArith
-import Lax253009Proofs.PCPFoundation.Classes.PCP.Internal.StripTrailing
-import Lax253009Proofs.RegisteredBridge.TM2InputOutput
+import Lax323828Proofs.PCPFoundation.Classes.Containments.Internal.BinArith
+import Lax323828Proofs.PCPFoundation.Classes.PCP.Internal.StripTrailing
+import Lax323828Proofs.RegisteredBridge.TM2InputOutput
 
 namespace Lax113256Proofs.BinaryDivision
 
-open Lax253009Proofs.PCPFoundation Lax253009Proofs.PCPFoundation.Complexity
-open Lax253009Proofs.RegisteredBridge Lax113256Proofs.ThresholdArithmetic
+open Lax323828Proofs.PCPFoundation Lax323828Proofs.PCPFoundation.Complexity
+open Lax323828Proofs.RegisteredBridge Lax113256Proofs.ThresholdArithmetic
 
 private def flip (x : Word) := x.map Bool.not
 

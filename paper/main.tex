@@ -313,6 +313,7 @@ Splits by~$S_\ast:=\{1,2\}$ contribute~\mbox{$1+1/2+1/4\leqslant1/\eta$}, and sp
 \end{figure}
 
 % lax begin Lax113256.PowerCuts
+% lax begin Lax113256Proofs.AssemblyCuts.rounded
 If~$J$ is negative, fix~$S\subseteq V(J)^d$.
 For each copy~$Q$ of~$J$ obtained by fixing all but one coordinate, set~$t_Q:=|S\cap V(Q)|$.
 The cut in~$Q$ separates~$t_Q(\nu-t_Q)$ pairs, so its weight before scaling is at~least~$h\,t_Q(\nu-t_Q)/\nu^2$ by~\cref{lem:base}.
@@ -348,8 +349,10 @@ The product has total edge weight at~most~$dW$, so~$M$ has at~most~$s(dW+1)$ edg
 
 \section{Cubic bipartite graphs}
 
+% lax begin Lax113256Proofs.PortWriter.family
 We replace each vertex of~$M$ by a~copy of the same subcubic bipartite graph, with two vertices of degree~$2$ reserved for each incident edge.
 Equal copy sizes ensure that a~union of copies contains the same fraction of vertices as its index set in~$M$.
+% lax end
 
 % lax begin Lax113256.PortExpanders
 \begin{lemma}\label{lem:expander}
@@ -398,6 +401,7 @@ Each such edge is new because its endpoints lie on distinct edges of the induced
 This gives a~simple cubic bipartite graph on~$n\ell$ vertices in polynomial time.
 % lax end
 
+% lax begin Lax113256Proofs.AssemblyTrees.lifted
 If~$J$ is positive, every edge incident with~$x$ is counted on the branch~$B_T(x)$ in~\cref{eq:branch}.
 Thus~$\Delta(M)\leqslant\beta s$ and~$\ell\leqslant c\beta s$, where~$\beta:=1/\eta+2$.
 Replace each leaf~$x$ by a~rooted binary tree with leaf set~$V(F_x)$.
@@ -405,13 +409,16 @@ Each original split counts two edges for each edge it counted in~$M$.
 The splits in the tree replacing~$x$ count each edge of~$G$ with both ends in~$F_x$ once, at the least common ancestor of its endpoints.
 Since~$G$ is cubic, the~$\ell$ vertices of~$F_x$ span at~most~$3\ell/2$ edges.
 Thus~$C:=\beta(2+2c)$ suffices.
+% lax end
 
+% lax begin Lax113256Proofs.AssemblyCuts.rounded
 If~$J$ is negative, fix~$S\subseteq V(G)$ and round it to whole copies by majority, breaking ties arbitrarily.
 Let~$R\subseteq V(M)$ index the copies included, and let~$j$ be the number of vertices that change sides.
 Set~$z:=|R|/n$ and~$t:=|\partial_G S|$.
 Within each copy the number of vertices moved is the size of the smaller side, so summing the expansion bound in~\cref{lem:expander} over the copies gives~$\gamma j\leqslant t$.
 Each changed vertex is incident with at~most one edge between copies.
 In the rounded cut there are exactly $2|\partial_M R|$ such edges, so \[ sh\,z(1-z)\leqslant |\partial_M R|\leqslant (t+j)/2 . \]
+% lax end
 Also $|p-z|\leqslant j/(n\ell)$.
 Since~$n\geqslant h$ and~$\ell\geqslant b\geqslant s$, we have~$sh|p-z|\leqslant j$.
 Using $|p(1-p)-z(1-z)|=|p-z||1-p-z|\leqslant |p-z|$ gives \[ sh\,p(1-p)\leqslant sh\,z(1-z)+j\leqslant t+2j \leqslant (1+2/\gamma)t . \]

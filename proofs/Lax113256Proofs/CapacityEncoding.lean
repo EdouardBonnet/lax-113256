@@ -3,8 +3,8 @@ import Lax113256Proofs.BitBlocks
 namespace Lax113256Proofs.CapacityEncoding
 
 open Lax641446.FiniteCuts Lax641446.GapReduction Lax113256Proofs.BitBlocks Lax113256Proofs.ThresholdArithmetic
-open Lax253009Proofs.PCPFoundation Lax253009Proofs.PCPFoundation.Complexity
-open Lax253009Proofs.RegisteredBridge
+open Lax323828Proofs.PCPFoundation Lax323828Proofs.PCPFoundation.Complexity
+open Lax323828Proofs.RegisteredBridge
 
 def popBlock (z : Word) := z.drop (2*header z+1)
 

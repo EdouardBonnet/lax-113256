@@ -4,8 +4,8 @@ import Lax641446.GapReduction
 namespace Lax113256Proofs.BitBlocks
 
 open Lax641446.GapReduction Lax113256Proofs.ThresholdArithmetic
-open Lax253009Proofs.PCPFoundation Lax253009Proofs.PCPFoundation.Complexity
-open Lax253009Proofs.RegisteredBridge
+open Lax323828Proofs.PCPFoundation Lax323828Proofs.PCPFoundation.Complexity
+open Lax323828Proofs.RegisteredBridge
 
 def header (z : Word) := (runTrue z z.length).length
 

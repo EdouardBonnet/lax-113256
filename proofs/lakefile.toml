@@ -24,9 +24,9 @@ rev = "0c0840319318215fd7b36a9a822b81ce55cf6941"
 subDir = "proofs"
 
 [[require]]
-name = "Lax253009Proofs"
+name = "Lax323828Proofs"
 git = "https://github.com/EdouardBonnet/lax-253009"
-rev = "36990a6252e73a45c2dfc55024d9b457fc1ca934"
+rev = "6902a04ba0c6ba68d1c390a410b2dbc5165cdfdb"
 subDir = "proofs"
 
 [[require]]
@@ -46,6 +46,12 @@ name = "Lax920634"
 git = "https://github.com/EdouardBonnet/lax-920634"
 rev = "4e1ce662f8ff75f2fa86d3a3973c871d3068c4c0"
 subDir = "concepts"
+
+[[require]]
+name = "Lax920634Proofs"
+git = "https://github.com/EdouardBonnet/lax-920634"
+rev = "4e1ce662f8ff75f2fa86d3a3973c871d3068c4c0"
+subDir = "proofs"
 
 [[require]]
 name = "Lax528502"
