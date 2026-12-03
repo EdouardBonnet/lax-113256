@@ -82,5 +82,11 @@ def ofColor (J : Gadget) (c : J.graph.Coloring (Fin 2))
       exact (rinj ((rightSpec r).2 _ ⟨h,(rightSpec s).1.2⟩)).symm
     · rintro rfl; exact (rightSpec r).1.1
 
+theorem ofColor_mono (J : Gadget) (c : J.graph.Coloring (Fin 2))
+    (unique : ∀ v ∈ ports J, (J.graph.neighborSet v ∩ ports J).ncard = 1) :
+    StrictMono (ofColor J c unique).L := by
+  let zero := Finset.univ.filter (fun v : Fin J.n => v ∈ ports J ∧ c v = 0)
+  exact (zero.orderEmbOfFin rfl).strictMono
+
 end
 end Lax113256Proofs.PortPairs

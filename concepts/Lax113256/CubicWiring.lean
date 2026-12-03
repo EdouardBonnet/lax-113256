@@ -37,6 +37,10 @@ structure Assembly (M : Multigraph) (c A : ℕ) where
 def Assembly.instanceOf {M c A} (W : Assembly M c A) : Lax113256.WidthInstances.Instance :=
   ⟨W.output,40002*(2+2*c)*M.n^2+1,Nat.succ_pos _⟩
 
+/-- The finite graph construction and all its degree and multiplicity identities. -/
+axiom exists_assembly (M : Multigraph) (positive : 0 < M.n) {c A : ℕ} (family : PortExpanders.Family c A) :
+    Nonempty (Assembly M c A)
+
 axiom wire (c A : ℕ) (hc : 0 < c) (hA : 0 < A) (family : PortExpanders.Family c A)
     (h : ℕ) (hh : 0 < h) (M : Formula → Multigraph) (time : Polytime encodeFormula Multigraph.bits M)
     (bounded : Multigraph.BoundedEdges M) (size : ∀ F, h ≤ (M F).n) :

@@ -1,5 +1,6 @@
 import Lax113256Proofs.NumberedPorts
 import Lax113256Proofs.PortTable
+import Lax113256Proofs.EncodedPrograms
 import Lax920634.PolynomialConstruction
 import Lax323828Proofs.PCPFoundation.Classes.PCP.Internal.UnaryList
 import Lax323828Proofs.RegisteredBridge.GraphAlgorithm
@@ -148,21 +149,8 @@ private theorem output_eq (z : Word) : output z = (gadget z.length).bits := by
 
 attribute [local irreducible] gadget output sizeConstant inverseExpansion
 
-private theorem realize {α β : Type} (ea : α → Word) (eb : β → Word) (f : α → β)
-    (g : Word → Word) (run : g ∈ FP) (spec : ∀ a, g (ea a) = eb (f a)) : Polytime ea eb f := by
-  obtain ⟨M⟩ := FP_registered_computer run
-  obtain ⟨N,_,finite⟩ := FiniteAlphabet.binary_computer M
-  refine ⟨{ tm := N.tm
-            inputAlphabet := N.inputAlphabet
-            outputAlphabet := N.outputAlphabet
-            time := N.time
-            outputsFun := ?_ },finite⟩
-  intro a
-  rw [← spec a]
-  exact N.outputsFun (ea a)
-
 theorem writer : Polytime (fun b => List.replicate b true) Gadget.bits gadget := by
-  apply realize _ _ _ output output_fp
+  apply EncodedPrograms.realize _ _ _ output output_fp
   intro b
   exact (output_eq _).trans (congrArg (fun n => (gadget n).bits) (List.length_replicate (a := true) (n := b)))
 

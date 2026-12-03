@@ -390,6 +390,8 @@ There are constants~$C\in\mathbb N$ and~$\delta>0$ such that, for each fixed int
 % lax begin Lax113256.CubicAssembly
 Apply \cref{lem:expander} with~$b:=\max\{s,\Delta(M)\}$ and set~$\ell:=|V(F)|$.
 Replace each vertex~$x$ of~$M$ by a~copy~$F_x$ of~$F$, using the same left and right sides of the bipartition in every copy.
+% lax end
+% lax begin Lax113256Proofs.PortWiring.exists_assembly
 For each edge incident with~$x$, reserve a~distinct pair of adjacent vertices of degree~$2$ in~$F_x$.
 For an edge~$xy$ of~$M$, join the left vertex of its pair in~$F_x$ to the right vertex of its pair in~$F_y$, and the right vertex in~$F_x$ to the left vertex in~$F_y$.
 This also handles parallel edges.
@@ -397,6 +399,8 @@ Each~$F_x$ has at~least~$b+2$ pairs.
 The edges incident with~$x$ use at~most~$b$ of them, leaving at~least~$2$ unused.
 Order the unused pairs cyclically and join the left vertex of each pair to the right vertex of the next.
 Each such edge is new because its endpoints lie on distinct edges of the induced matching in~$F_x$.
+% lax end
+% lax begin Lax113256Proofs.WiringWriter.wire
 This gives a~simple cubic bipartite graph on~$n\ell$ vertices in polynomial time.
 % lax end
 
