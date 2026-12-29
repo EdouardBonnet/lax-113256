@@ -18,7 +18,7 @@ The cubic wiring has a finite-alphabet polynomial-time writer. It reads the mult
 
 All 28 local statements have Lean proofs. Both hardness conclusions use Lemma 3 from the sparsest-cut submission. Its proof still depends on [`CompiledInstances.analytic_experiments`](../uniform-sparsest-cut-hardness/concepts/Lax641446/CompiledInstances.lean).
 
-Lean verifies the [satisfying and unsatisfiable cases](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/FormulaSoundness.lean). The [conditional construction](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/ProgramReduction.lean) now gives polynomial-time graph and threshold writers from [2 inputs](../uniform-sparsest-cut-hardness/concepts/Lax641446/ProgramReduction.lean) that remain open. The first requires polynomial-time algorithms for the ordinary tests on an encoded formula, including the evaluation pencil. The second requires weighted comparison tables for the history-dependent tests on the same public programs. Given the ordinary tests, the [line sampler](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/LineWriters.lean) and [primary and replacement samplers](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/FreshWriters.lean) have checked constructions.
+Lean verifies the [satisfying and unsatisfiable cases](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/FormulaSoundness.lean). For every positive integer gap, [OrdinaryFamily.build](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/OrdinaryFamily.lean) now supplies the ordinary tests on a common field, with polynomial-time seed, query and acceptance readers. [ProgramReduction.samplers](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/ProgramReduction.lean) uses them to produce the primary and replacement programs. The [conditional reduction](../uniform-sparsest-cut-hardness/concepts/Lax641446/ProgramReduction.lean) needs one further construction, the weighted history-dependent comparison tables on those same programs.
 
 ### Checklist for Lemma 3
 
@@ -31,7 +31,7 @@ Both hardness proofs use `ReweightedInstances.reduction`. Its dependency chain p
 - [x] Compile a [pencil reader](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/TowerPencilWriters.lean) given a reader for the ordered equations. Compile [interpolation](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/ClauseTableWriters.lean) and [matrix labels](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/TowerSpanWriters.lean) given the corresponding entry readers.
 - [x] Compute the [companion recurrences](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/CompanionStages.lean), [local fractions](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/ColumnWriters.lean) and [ordered equations](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/SystemWriters.lean). This gives a polynomial-time pencil reader for the address width of every encoded formula.
 - [x] Verify [formula tests under an arbitrary numbering](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/NumberedTests.lean) and compute [matrix numbers and their inverses](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/SpanIndex.lean).
-- [ ] Assemble the ordinary tests on one field layout and verify their seed, query and acceptance readers (`ProgramReduction.Ordinary`).
+- [x] Assemble the [binary line sampler](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/LineSampler.lean) and [all non-line samplers](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/ExtraSampler.lean) on one field layout. Retain those machines when [choosing the score parameters](../uniform-sparsest-cut-hardness/proofs/Lax641446Proofs/OrdinaryFamily.lean).
 - [ ] Compute the weighted [history-dependent comparisons](../uniform-sparsest-cut-hardness/concepts/Lax641446/FormulaComparisons.lean) on the same programs (`ProgramReduction.Comparisons`).
 - [ ] Prove `analytic_experiments` with those inputs, then replay both projects and check that neither hardness theorem reaches an unmatched statement.
 
@@ -39,13 +39,13 @@ Both hardness proofs use `ReweightedInstances.reduction`. Its dependency chain p
 
 The target runs from a 3-CNF formula through the sparsest-cut construction, reweighting, Cartesian power and cubic replacement to both hardness gaps. An exact fraction of the self-contained proof remaining is **unknown**. The two papers compress some algorithmic steps into a few sentences. The checked reduction also uses a different pencil algorithm and a different expander construction. The [subcubic expander project](../subcubic-expanders/README.md) provides Lean proofs and a prose outline, with no full natural-language proof in this checkout.
 
-As a partial measure, 2,793 of 20,328 words in the available proof text fall in passages containing an open construction. The count includes entire mixed passages, even where Lean already handles some steps. It counts a missing input once where it must be constructed. Later arguments using that input can have a checked conditional proof and still depend on it. The 13.7% figure measures the extent of affected text in these manuscripts. It cannot determine the fraction of a fully expanded proof left to formalize.
+As a partial measure, 2,574 of 20,328 words in the available proof text fall in passages containing an open construction. The count includes entire mixed passages, even where Lean already handles some steps. It counts a missing input once where it must be constructed. Later arguments using that input can have a checked conditional proof and still depend on it. The 12.7% figure measures the extent of affected text in these manuscripts. It cannot determine the fraction of a fully expanded proof left to formalize.
 
 | Proof text | Prose words | Words in affected passages | Construction still needed |
 |---|---:|---:|---|
 | [Sparsest cut §1](../uniform-sparsest-cut-hardness/paper/sections/00-introduction.tex), objective, statement and conventions | 287 | 0 | Main theorem depends on the constructions below |
 | [§2](../uniform-sparsest-cut-hardness/paper/sections/01-pencil.tex), pencil | 3,387 | 0 | The alternative algorithm covers the reduction at the formula address width |
-| [§3](../uniform-sparsest-cut-hardness/paper/sections/02-bit-tests.tex), bit tests | 3,704 | 219 | Lines 456–485 and 825–835, implement the fixed test list and its sampling law |
+| [§3](../uniform-sparsest-cut-hardness/paper/sections/02-bit-tests.tex), bit tests | 3,704 | 0 | The calibrated family includes the full list of test samplers |
 | [§4](../uniform-sparsest-cut-hardness/paper/sections/03-events.tex), primitive events | 1,404 | 0 | Samplers depend on §3 |
 | [§5](../uniform-sparsest-cut-hardness/paper/sections/04-entropy.tex), rare conjunctions | 1,548 | 0 | |
 | [§6](../uniform-sparsest-cut-hardness/paper/sections/05-scores.tex), scores | 2,864 | 1,012 | Lines 325–595, implement the stage comparison forms |
@@ -53,7 +53,13 @@ As a partial measure, 2,793 of 20,328 words in the available proof text fall in 
 | [§8](../uniform-sparsest-cut-hardness/paper/sections/07-finite-graph.tex), graph | 1,779 | 851 | Lines 94–207 and 364–380, supply the rational tables and conclude the time bound |
 | [Width and layouts](paper/main.tex), statements and proof | 2,992 | 0 | Lemma 3 depends on the sparsest-cut construction |
 
-At sibling commit `5e0c47e`, the count included 957 additional words from §2, lines 620–775. Commit `a33adc9` discharged that input for this reduction. It gives the time bound at the formula address width. The original Laurent-series implementation for arbitrary standalone dimensions is outside that claim.
+| Sparsest-cut commit | Affected words | Share of manuscript text | Change |
+|---|---:|---:|---|
+| `5e0c47e` | 3,750 | 18.4% | Baseline |
+| `a33adc9` | 2,793 | 13.7% | Proved the pencil time bound at the formula address width, covering §2 lines 620–775 for this reduction |
+| `7acc84d` | 2,574 | 12.7% | Proved the common polynomial-time test family, covering §3 lines 456–485 and 825–835 |
+
+The pencil result concerns the reduction at the formula address width. The original Laurent-series implementation for arbitrary standalone dimensions is outside that claim.
 
 For reproducibility, the baseline uses this project's `5e6948c` and the sparsest-cut project's `5e0c47e`. Use the first field of `texcount -brief -` on each source excerpt, joining disjoint ranges with a newline. Count lines 1–33 and 196–219 of the sparsest-cut introduction, all of §§2–8, and lines 81–85, 91–96 and 152–520 of the width paper. This excludes historical discussion, repeated outlines, formulas, headings, captions and the evolving Lax supplement. The affected ranges are a manual classification by construction. They are independent of the number of auxiliary Lean lemmas or LaTeX annotations.
 
