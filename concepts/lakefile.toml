@@ -11,7 +11,9 @@ rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
 
 [[require]]
 name = "Lax641446"
-path = "../../uniform-sparsest-cut-hardness/concepts"
+git = "https://github.com/EdouardBonnet/lax-641446"
+rev = "9499c4455ebbb4834d59f04a4b06603edde3e9b9"
+subDir = "concepts"
 
 [[require]]
 name = "Lax183560"
